@@ -32,20 +32,27 @@ public class CatRunner : MonoBehaviour
     public float gravity = 24f;      // menor = mais tempo no ar
 
     [Header("Manobra e aterrissagem")]
-    public bool enableFlip = false;     // BLOQUEADO por enquanto (pedido do Olavo): segurar nao gira
-    public float flipSpeed = 200f;      // graus/s do backflip (positivo = anti-horario = backflip indo pra direita)
+    public bool enableFlip = true;      // segurar no ar = backflip (liberado de novo pelo Olavo)
+    public float flipSpeed = 450f;      // graus/s do backflip (era 200: nao dava volta completa numa reta) (positivo = anti-horario = backflip indo pra direita)
     public float flipHoldDelay = 0.15f; // segundos segurando antes do flip comecar: toque rapido = so pula
     public float landTolerance = 45f;   // leniency: erro de angulo perdoado na aterrissagem, em graus
+    [Tooltip("Altura acima dos patins onde fica o centro de giro do mortal (definido pelo CatBootstrap).")]
+    public float pivotHeight = 1f;
 
     // DESIGN.md TBD "consequencia da aterrissagem ruim": fica trocavel aqui ate o Olavo decidir.
     public enum BadLanding { Restart, LoseExtra }
-    [Tooltip("Restart = aterrissou torto, volta pro inicio. LoseExtra = perde todo o extra e volta pra base.")]
+    [Tooltip("Restart = aterrissou torto, fim da corrida (tela Play Again / Menu). LoseExtra = perde todo o extra e segue correndo.")]
     public BadLanding badLanding = BadLanding.Restart;
 
     float x, y, vy, angle, angVel, heldTime, airRotation;
     float slopeExtra, boostExtra, boostTimer;
     bool grounded = true, wasHeld;
     int falls;
+
+    [Tooltip("Falso = gato parado (menu ou game over). O GameMenu liga quando aperta Play.")]
+    public bool running = false;
+    /// Chamado quando o gato aterrissa torto no modo Restart (o GameMenu mostra o game over).
+    public System.Action onCrash;
 
     public float Speed
     {
@@ -72,6 +79,10 @@ public class CatRunner : MonoBehaviour
     {
         float dt = Time.deltaTime;
         bool held = Pressed();
+
+        // parado (menu / game over): so acompanha o toque, pra o clique do botao nao virar pulo
+        if (!running) { wasHeld = held; heldTime = 0f; Place(); return; }
+
         heldTime = held ? heldTime + dt : 0f;
 
         UpdateBoost(dt);
@@ -102,14 +113,32 @@ public class CatRunner : MonoBehaviour
             angle += angVel * dt;
             airRotation += Mathf.Abs(angVel) * dt;
 
+            // no ar (x, y) e o CENTRO do corpo: toca o chao quando o centro chega
+            // na altura que ele tem com o gato em pe (pivotHeight acima do chao)
             float ground = CatTerrain.Height(x);
-            if (y <= ground && vy < 0f) Land(ground);
+            if (y - ground <= pivotHeight && vy < 0f) Land(ground);
         }
 
         wasHeld = held;
-        // meia altura do quadrado: o "pe" fica no chao, qualquer que seja o tamanho
-        transform.position = new Vector3(x, y + transform.localScale.y * 0.5f, 0f);
-        transform.rotation = Quaternion.Euler(0f, 0f, angle);
+        Place();
+    }
+
+    /// Posiciona o desenho a partir da fisica (x, y, angle).
+    void Place()
+    {
+        var rot = Quaternion.Euler(0f, 0f, angle);
+        if (grounded)
+        {
+            // no chao (x, y) = ponto dos PATINS; o centro fica pivotHeight acima, na direcao
+            // da cabeca, entao os patins ficam colados na ladeira
+            transform.position = new Vector3(x, y, 0f) + rot * new Vector3(0f, pivotHeight, 0f);
+        }
+        else
+        {
+            // no ar o corpo gira em volta do proprio centro (mortal de verdade)
+            transform.position = new Vector3(x, y, 0f);
+        }
+        transform.rotation = rot;
     }
 
     /// Boost: fica cheio por boostHold segundos, depois cai em linha reta ate zero em boostFall.
@@ -127,19 +156,24 @@ public class CatRunner : MonoBehaviour
     /// Pulo uniforme: sempre a mesma forca, sem carga e sem bonus de ladeira.
     void Jump()
     {
+        // troca o ponto de referencia: dos patins pro centro do corpo (no ar gira em volta dele)
+        Vector3 center = new Vector3(x, y, 0f) + Quaternion.Euler(0f, 0f, angle) * new Vector3(0f, pivotHeight, 0f);
+        x = center.x; y = center.y;
         vy = jumpForce; grounded = false; airRotation = 0f;
     }
 
     void Land(float ground)
     {
-        y = ground; grounded = true; vy = 0f;
         float terrainAngle = CatTerrain.AngleDeg(x);
         float diff = Mathf.Abs(Mathf.DeltaAngle(angle, terrainAngle));
         LastLandDiff = diff;
 
+        // modo Restart: congela o gato torto onde caiu e avisa o menu (Play Again / Menu)
+        if (diff >= landTolerance && badLanding == BadLanding.Restart) { Crash(); return; }
+
+        y = ground; grounded = true; vy = 0f;
         if (diff >= landTolerance)
         {
-            if (badLanding == BadLanding.Restart) { Restart(); return; }
             slopeExtra = 0f; boostExtra = 0f;        // LoseExtra: volta pra base
         }
         else if (airRotation >= 360f - landTolerance)
@@ -151,10 +185,20 @@ public class CatRunner : MonoBehaviour
         angle = terrainAngle; angVel = 0f;
     }
 
-    /// Aterrissou torto (modo Restart): volta pro comeco da rua.
-    void Restart()
+    void Crash()
     {
         falls++;
+        running = false; angVel = 0f; vy = 0f;
+        onCrash?.Invoke();
+    }
+
+    /// Comeca a correr (botao Play / Play Again).
+    public void StartRun() { running = true; }
+
+    /// Volta pro comeco da rua, parado.
+    public void ResetToStart()
+    {
+        running = false;
         x = 0f; y = CatTerrain.Height(x); vy = 0f;
         slopeExtra = 0f; boostExtra = 0f; grounded = true;
         angle = CatTerrain.AngleDeg(x); angVel = 0f;
@@ -162,14 +206,18 @@ public class CatRunner : MonoBehaviour
         if (cam != null) cam.Snap();
     }
 
+    [Tooltip("Mostra os textos de debug no canto da tela (velocidade, angulo, quedas...).")]
+    public bool showDebug = false; // escondido por enquanto (pedido do Olavo)
+
     void OnGUI()
     {
+        if (!showDebug) return;
         var st = new GUIStyle(GUI.skin.label) { fontSize = 20 };
         GUI.Label(new Rect(16, 12, 900, 30),
             $"velocidade  {Speed:0.0}   =  base {baseSpeed:0}  +  descida {slopeExtra:0.0}  +  boost {boostExtra:0.0}", st);
         GUI.Label(new Rect(16, 40, 600, 30), $"inclinacao  {CatTerrain.AngleDeg(x):0.0}deg", st);
         GUI.Label(new Rect(16, 68, 600, 30), grounded ? "" : "NO AR", st);
         GUI.Label(new Rect(16, 96, 900, 30), $"ultimo pouso  {LastLandDiff:0}deg de erro  (limite {landTolerance:0})   quedas {falls}", st);
-        GUI.Label(new Rect(16, 132, 700, 30), "tocar = pular  ·  segurar no ar = backflip (bloqueado)", st);
+        GUI.Label(new Rect(16, 132, 700, 30), "tocar = pular  ·  segurar no ar = backflip  ·  pousou torto = volta pro inicio", st);
     }
 }

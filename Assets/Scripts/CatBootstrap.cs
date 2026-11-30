@@ -55,6 +55,90 @@ public static class CatBootstrap
         return tex;
     }
 
+    // ---------- GATO ----------
+    // PNG em Assets/Sprites/Resources/ (precisa estar numa pasta "Resources" pra carregar no Play)
+    const string CatSpriteName = "gatinho de lado";
+    // onde ficam as rodinhas no PNG (0..1 da esquerda/de baixo): vira o "pe" do gato
+    static readonly Vector2 CatFeet = new Vector2(0.62f, 0.06f);
+    const float CatPixelsPerUnit = 600f; // maior = gato menor na tela (~2.9 unidades de altura)
+    const float CatPivotHeight = 1.3f;   // altura acima dos patins onde o gato gira no mortal
+
+    static Sprite LoadCatSprite()
+    {
+        var tex = Resources.Load<Texture2D>(CatSpriteName);
+        if (tex == null)
+        {
+            Debug.LogError($"[Cat] Nao achei '{CatSpriteName}.png' numa pasta Resources.");
+            return null;
+        }
+        return Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), CatFeet, CatPixelsPerUnit);
+    }
+
+    // ---------- CEU ----------
+    static readonly Color SkyBlue = new Color(0.55f, 0.80f, 0.95f);
+
+    /// Circulo branco com borda suave: base do sol e das nuvens.
+    static Sprite SoftCircle(int px = 128)
+    {
+        var tex = new Texture2D(px, px, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+        float r = px * 0.5f;
+        for (int y = 0; y < px; y++)
+        for (int x = 0; x < px; x++)
+        {
+            float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(r, r)) / r;
+            tex.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Clamp01((1f - d) / 0.06f)));
+        }
+        tex.Apply();
+        return Sprite.Create(tex, new Rect(0, 0, px, px), new Vector2(0.5f, 0.5f), px); // 1 unidade
+    }
+
+    static SpriteRenderer Disc(Sprite s, Transform parent, Vector2 pos, float size, Color c, int order)
+    {
+        var go = new GameObject("Disc");
+        go.transform.SetParent(parent, false);
+        go.transform.localPosition = new Vector3(pos.x, pos.y, 0f);
+        go.transform.localScale = new Vector3(size, size, 1f);
+        var r = go.AddComponent<SpriteRenderer>();
+        r.sprite = s; r.color = c; r.sortingOrder = order;
+        return r;
+    }
+
+    /// Sol e nuvens presos na camera (ficam sempre no ceu; as nuvens andam devagar).
+    static void BuildSky(Camera cam)
+    {
+        if (cam == null) return;
+        var circle = SoftCircle();
+        var sky = new GameObject("Sky").transform;
+        sky.SetParent(cam.transform, false);
+        sky.localPosition = new Vector3(0f, 0f, 30f); // na frente do plano de corte da camera
+
+        // sol: brilho grande e clarinho + disco amarelo
+        var sun = new GameObject("Sun").transform;
+        sun.SetParent(sky, false);
+        sun.localPosition = new Vector3(13f, 7.5f, 0f);
+        Disc(circle, sun, Vector2.zero, 6f, new Color(1f, 0.95f, 0.6f, 0.35f), -30);
+        Disc(circle, sun, Vector2.zero, 3.2f, new Color(1f, 0.85f, 0.25f), -29);
+
+        // nuvens: cada uma e um monte de bolinhas brancas sobrepostas
+        var cloudShapes = new[]
+        {
+            new[] { new Vector3(0f, 0f, 2.6f), new Vector3(1.6f, 0.4f, 2.2f), new Vector3(-1.6f, -0.2f, 2f), new Vector3(0.6f, 0.9f, 1.8f) },
+            new[] { new Vector3(0f, 0f, 2f), new Vector3(1.3f, 0.2f, 1.6f), new Vector3(-1.2f, 0f, 1.5f) },
+            new[] { new Vector3(0f, 0f, 3f), new Vector3(2f, -0.2f, 2.4f), new Vector3(-2f, -0.3f, 2.2f), new Vector3(0.8f, 1.1f, 2f), new Vector3(-0.9f, 0.9f, 1.8f) },
+        };
+        var cloudPos = new[] { new Vector2(-12f, 6.5f), new Vector2(2f, 9f), new Vector2(18f, 5.5f), new Vector2(-24f, 8.5f) };
+        for (int i = 0; i < cloudPos.Length; i++)
+        {
+            var cloud = new GameObject("Cloud").transform;
+            cloud.SetParent(sky, false);
+            cloud.localPosition = cloudPos[i];
+            foreach (var puff in cloudShapes[i % cloudShapes.Length])
+                Disc(circle, cloud, puff, puff.z, Color.white, -20);
+            var drift = cloud.gameObject.AddComponent<SkyDrift>();
+            drift.speed = 0.4f + 0.25f * i;
+        }
+    }
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Boot()
     {
@@ -107,13 +191,19 @@ public static class CatBootstrap
         str.sharedMaterial = Mat(Color.white, LaneLines());
         str.sortingOrder = -3;
 
-        // player
-        var player = GameObject.CreatePrimitive(PrimitiveType.Quad);
-        player.name = "Cat";
-        Object.Destroy(player.GetComponent<Collider>());
-        player.transform.localScale = new Vector3(2f, 2f, 1f);
-        player.GetComponent<MeshRenderer>().sharedMaterial = Mat(new Color(0.98f, 0.72f, 0.35f));
+        // player: o gato e um objeto vazio (centro de giro do mortal) com o desenho como filho.
+        // O desenho tem o pivo nas RODINHAS dos patins, entao "pe no chao" = patins no chao.
+        // Pouso certo = cair com os patins virados pro chao (mesma regra de angulo de antes).
+        var player = new GameObject("Cat");
         var runner = player.AddComponent<CatRunner>();
+        runner.pivotHeight = CatPivotHeight;
+
+        var art = new GameObject("CatSprite");
+        art.transform.SetParent(player.transform, false);
+        art.transform.localPosition = new Vector3(0f, -CatPivotHeight, 0f);
+        var sr = art.AddComponent<SpriteRenderer>();
+        sr.sprite = LoadCatSprite();
+        sr.sortingOrder = 0;
 
         // camera
         var cam = Camera.main;
@@ -124,10 +214,30 @@ public static class CatBootstrap
         }
         cam.orthographic = true;
         cam.orthographicSize = 11f;
-        cam.backgroundColor = new Color(0.90f, 0.55f, 0.42f);
+        cam.backgroundColor = SkyBlue;
         cam.clearFlags = CameraClearFlags.SolidColor;
         var follow = cam.gameObject.AddComponent<CatCamera>();
         follow.target = player.transform;
+
+        BuildSky(cam);
+
+        // menu de teste por cima do jogo (o gato so anda depois do PLAY)
+        new GameObject("GameMenu").AddComponent<GameMenu>().Init(runner);
+    }
+}
+
+/// Nuvem andando devagar pra esquerda; quando sai da tela, volta pela direita.
+public class SkyDrift : MonoBehaviour
+{
+    public float speed = 0.5f;
+    public float wrap = 30f; // metade da largura do "loop" das nuvens
+
+    void Update()
+    {
+        var p = transform.localPosition;
+        p.x -= speed * Time.deltaTime;
+        if (p.x < -wrap) p.x += wrap * 2f;
+        transform.localPosition = p;
     }
 }
 
@@ -138,7 +248,7 @@ public class CatCamera : MonoBehaviour
     public float ahead = 10f;
     [Tooltip("Quanto a camera mira acima do CHAO. Maior = rua e calcada mais pra baixo na tela " +
              "(menos calcada aparecendo). Da pra ajustar no Inspector durante o Play.")]
-    public float height = 5.5f;
+    public float height = 3.5f;
     [Tooltip("Rapidez com que a camera acompanha a descida do chao. Maior = mais grudada.")]
     public float followY = 5f;
 
