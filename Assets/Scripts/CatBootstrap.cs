@@ -74,68 +74,104 @@ public static class CatBootstrap
         return Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), CatFeet, CatPixelsPerUnit);
     }
 
-    // ---------- CEU ----------
-    static readonly Color SkyBlue = new Color(0.55f, 0.80f, 0.95f);
+    // passada (feita no ChatGPT, placeholder): grade 4 colunas x 2 linhas, celulas 384x512
+    const string StrideSheetName = "gato passada";
+    const int StrideCols = 4, StrideRows = 2, StrideCellW = 384, StrideCellH = 512;
+    static readonly Vector2 StrideFeet = new Vector2(0.55f, 0.088f); // rodinhas no fundo da celula
+    const float StridePixelsPerUnit = 150f; // deixa o gato da mesma altura do sprite parado
 
-    /// Circulo branco com borda suave: base do sol e das nuvens.
-    static Sprite SoftCircle(int px = 128)
+    static Sprite[] LoadStrideFrames()
     {
-        var tex = new Texture2D(px, px, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
-        float r = px * 0.5f;
-        for (int y = 0; y < px; y++)
-        for (int x = 0; x < px; x++)
+        var tex = Resources.Load<Texture2D>(StrideSheetName);
+        if (tex == null)
         {
-            float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(r, r)) / r;
-            tex.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Clamp01((1f - d) / 0.06f)));
+            Debug.LogError($"[Cat] Nao achei '{StrideSheetName}.png' numa pasta Resources.");
+            return null;
         }
-        tex.Apply();
-        return Sprite.Create(tex, new Rect(0, 0, px, px), new Vector2(0.5f, 0.5f), px); // 1 unidade
+        var frames = new Sprite[StrideCols * StrideRows];
+        for (int r = 0; r < StrideRows; r++)
+        for (int c = 0; c < StrideCols; c++)
+        {
+            // textura conta de baixo pra cima: linha de cima da imagem = y mais alto
+            var rect = new Rect(c * StrideCellW, (StrideRows - 1 - r) * StrideCellH, StrideCellW, StrideCellH);
+            frames[r * StrideCols + c] = Sprite.Create(tex, rect, StrideFeet, StridePixelsPerUnit);
+        }
+        return frames;
     }
 
-    static SpriteRenderer Disc(Sprite s, Transform parent, Vector2 pos, float size, Color c, int order)
+    // pulo (ChatGPT): grade 2x2, celulas 627x627, na ordem agachado, esticado / encolhido, aterrissando.
+    // Cabeca ~250px aqui contra ~210px na passada -> PPU 180 deixa o gato do mesmo tamanho.
+    // Pivo = centro das rodinhas de cada quadro (medido no PNG), y contado de baixo.
+    const string JumpSheetName = "gato pulo";
+    const int JumpCell = 627;
+    const float JumpPixelsPerUnit = 180f;
+    static readonly Vector2[] JumpFeet = {
+        new Vector2(0.514f, 0.078f), // agachado
+        new Vector2(0.466f, 0.115f), // esticado
+        new Vector2(0.520f, 0.249f), // encolhido
+        new Vector2(0.510f, 0.110f), // aterrissando
+    };
+
+    static Sprite[] LoadJumpFrames()
     {
-        var go = new GameObject("Disc");
-        go.transform.SetParent(parent, false);
-        go.transform.localPosition = new Vector3(pos.x, pos.y, 0f);
-        go.transform.localScale = new Vector3(size, size, 1f);
-        var r = go.AddComponent<SpriteRenderer>();
-        r.sprite = s; r.color = c; r.sortingOrder = order;
-        return r;
+        var tex = Resources.Load<Texture2D>(JumpSheetName);
+        if (tex == null)
+        {
+            Debug.LogError($"[Cat] Nao achei '{JumpSheetName}.png' numa pasta Resources.");
+            return null;
+        }
+        var frames = new Sprite[4];
+        for (int i = 0; i < 4; i++)
+        {
+            int r = i / 2, c = i % 2;
+            var rect = new Rect(c * JumpCell, (1 - r) * JumpCell, JumpCell, JumpCell);
+            frames[i] = Sprite.Create(tex, rect, JumpFeet[i], JumpPixelsPerUnit);
+        }
+        return frames;
     }
 
-    /// Sol e nuvens presos na camera (ficam sempre no ceu; as nuvens andam devagar).
+    // ---------- CEU (arte em Assets/Parallax/Resources/) ----------
+    static readonly Color SkyBlue = new Color(0.55f, 0.80f, 0.95f); // so aparece se faltar a imagem do ceu
+    const string SkyName = "ceu";          // gradiente de fundo, cobre a tela toda
+    const string CloudsName = "nuvens";    // faixa de nuvens que emenda nela mesma
+    const float CloudsHeight = 6f;         // altura da faixa de nuvens (a tela tem 22 de altura)
+    const float CloudsY = 6f;              // centro da faixa, a partir do meio da tela (topo = +11)
+
+    static Texture2D LoadTex(string name)
+    {
+        var tex = Resources.Load<Texture2D>(name);
+        if (tex == null) Debug.LogError($"[Sky] Nao achei '{name}.png' em Assets/Parallax/Resources.");
+        return tex;
+    }
+
+    /// Ceu e nuvens presos na camera: o ceu fica parado, as nuvens andam devagar (parallax).
     static void BuildSky(Camera cam)
     {
         if (cam == null) return;
-        var circle = SoftCircle();
         var sky = new GameObject("Sky").transform;
         sky.SetParent(cam.transform, false);
         sky.localPosition = new Vector3(0f, 0f, 30f); // na frente do plano de corte da camera
 
-        // sol: brilho grande e clarinho + disco amarelo
-        var sun = new GameObject("Sun").transform;
-        sun.SetParent(sky, false);
-        sun.localPosition = new Vector3(13f, 7.5f, 0f);
-        Disc(circle, sun, Vector2.zero, 6f, new Color(1f, 0.95f, 0.6f, 0.35f), -30);
-        Disc(circle, sun, Vector2.zero, 3.2f, new Color(1f, 0.85f, 0.25f), -29);
+        var skyTex = LoadTex(SkyName);
+        if (skyTex != null)
+        {
+            var bg = new GameObject("SkyGradient");
+            bg.transform.SetParent(sky, false);
+            var r = bg.AddComponent<SpriteRenderer>();
+            r.sprite = Sprite.Create(skyTex, new Rect(0, 0, skyTex.width, skyTex.height), new Vector2(0.5f, 0.5f), 100f);
+            r.sortingOrder = -100;
+            bg.AddComponent<FitToCamera>().cam = cam;
+        }
 
-        // nuvens: cada uma e um monte de bolinhas brancas sobrepostas
-        var cloudShapes = new[]
+        var cloudTex = LoadTex(CloudsName);
+        if (cloudTex != null)
         {
-            new[] { new Vector3(0f, 0f, 2.6f), new Vector3(1.6f, 0.4f, 2.2f), new Vector3(-1.6f, -0.2f, 2f), new Vector3(0.6f, 0.9f, 1.8f) },
-            new[] { new Vector3(0f, 0f, 2f), new Vector3(1.3f, 0.2f, 1.6f), new Vector3(-1.2f, 0f, 1.5f) },
-            new[] { new Vector3(0f, 0f, 3f), new Vector3(2f, -0.2f, 2.4f), new Vector3(-2f, -0.3f, 2.2f), new Vector3(0.8f, 1.1f, 2f), new Vector3(-0.9f, 0.9f, 1.8f) },
-        };
-        var cloudPos = new[] { new Vector2(-12f, 6.5f), new Vector2(2f, 9f), new Vector2(18f, 5.5f), new Vector2(-24f, 8.5f) };
-        for (int i = 0; i < cloudPos.Length; i++)
-        {
-            var cloud = new GameObject("Cloud").transform;
-            cloud.SetParent(sky, false);
-            cloud.localPosition = cloudPos[i];
-            foreach (var puff in cloudShapes[i % cloudShapes.Length])
-                Disc(circle, cloud, puff, puff.z, Color.white, -20);
-            var drift = cloud.gameObject.AddComponent<SkyDrift>();
-            drift.speed = 0.4f + 0.25f * i;
+            var clouds = new GameObject("Clouds");
+            clouds.transform.SetParent(sky, false);
+            clouds.transform.localPosition = new Vector3(0f, CloudsY, 0f);
+            var sprite = Sprite.Create(cloudTex, new Rect(0, 0, cloudTex.width, cloudTex.height),
+                                       new Vector2(0.5f, 0.5f), cloudTex.height / CloudsHeight);
+            clouds.AddComponent<ParallaxLayer>().Init(cam.transform, sprite, -90);
         }
     }
 
@@ -161,35 +197,26 @@ public static class CatBootstrap
         // De tras pra frente: rua -> meio-fio -> calcada (onde o gato anda).
         // O gato anda na linha Height(x), que fica DENTRO da calcada, abaixo do meio-fio.
         // Quando a artista entregar as tiras de verdade, troca Slabs()/LaneLines() pelas dela.
-        const float from = -40f, to = 4100f, step = 0.3f;
+        // SEM FIM: as faixas sao feitas em pedacos; o TerrainStreamer cria os da frente
+        // e apaga os que ficaram pra tras (ver classe la embaixo).
+        var streamer = new GameObject("Terrain").AddComponent<TerrainStreamer>();
+        float streetBottom = SidewalkFar + CurbHeight;
 
         // calcada: da beira do meio-fio ate bem embaixo da tela
-        var sidewalk = new GameObject("Sidewalk");
-        sidewalk.AddComponent<MeshFilter>().sharedMesh =
-            CatTerrain.BuildBand(from, to, step, SidewalkFar, -60f, SidewalkTile);
-        var swr = sidewalk.AddComponent<MeshRenderer>();
-        swr.sharedMaterial = Mat(Color.white, Slabs());
-        swr.sortingOrder = -1;
+        streamer.layers.Add(new TerrainStreamer.Layer {
+            name = "Sidewalk", top = SidewalkFar, bottom = -60f, tile = SidewalkTile,
+            z = 0f, order = -1, material = Mat(Color.white, Slabs()) });
 
         // meio-fio: faixa fina entre a calcada e a rua
-        var curb = new GameObject("Curb");
-        curb.transform.position = new Vector3(0f, 0f, 0.5f);
-        curb.AddComponent<MeshFilter>().sharedMesh =
-            CatTerrain.BuildBand(from, to, step, SidewalkFar + CurbHeight, SidewalkFar, 1f);
-        var cr = curb.AddComponent<MeshRenderer>();
-        cr.sharedMaterial = Mat(new Color(0.90f, 0.89f, 0.86f));
-        cr.sortingOrder = -2;
+        streamer.layers.Add(new TerrainStreamer.Layer {
+            name = "Curb", top = SidewalkFar + CurbHeight, bottom = SidewalkFar, tile = 1f,
+            z = 0.5f, order = -2, material = Mat(new Color(0.90f, 0.89f, 0.86f)) });
 
         // rua: atras do meio-fio, segue a mesma ladeira
-        var street = new GameObject("Street");
-        street.transform.position = new Vector3(0f, 0f, 1f);
-        float streetBottom = SidewalkFar + CurbHeight;
-        street.AddComponent<MeshFilter>().sharedMesh =
-            CatTerrain.BuildBand(from, to, step, streetBottom + StreetHeight, streetBottom,
-                                 StreetTile, StreetHeight, streetBottom);
-        var str = street.AddComponent<MeshRenderer>();
-        str.sharedMaterial = Mat(Color.white, LaneLines());
-        str.sortingOrder = -3;
+        streamer.layers.Add(new TerrainStreamer.Layer {
+            name = "Street", top = streetBottom + StreetHeight, bottom = streetBottom, tile = StreetTile,
+            tileV = StreetHeight, vOrigin = streetBottom,
+            z = 1f, order = -3, material = Mat(Color.white, LaneLines()) });
 
         // player: o gato e um objeto vazio (centro de giro do mortal) com o desenho como filho.
         // O desenho tem o pivo nas RODINHAS dos patins, entao "pe no chao" = patins no chao.
@@ -204,6 +231,13 @@ public static class CatBootstrap
         var sr = art.AddComponent<SpriteRenderer>();
         sr.sprite = LoadCatSprite();
         sr.sortingOrder = 0;
+        // chao = passada, ar/parado = sprite parado
+        var skin = art.AddComponent<CatSkin>();
+        skin.runner = runner;
+        skin.idle = sr.sprite;
+        skin.stride = LoadStrideFrames();
+        var jump = LoadJumpFrames();
+        if (jump != null) { skin.crouch = jump[0]; skin.stretch = jump[1]; skin.tuck = jump[2]; skin.land = jump[3]; }
 
         // camera
         var cam = Camera.main;
@@ -213,11 +247,13 @@ public static class CatBootstrap
             cam = go.AddComponent<Camera>();
         }
         cam.orthographic = true;
-        cam.orthographicSize = 11f;
+        cam.orthographicSize = 11f; // CatCamera.baseSize; o zoom dinamico mexe nisso
         cam.backgroundColor = SkyBlue;
         cam.clearFlags = CameraClearFlags.SolidColor;
         var follow = cam.gameObject.AddComponent<CatCamera>();
         follow.target = player.transform;
+        streamer.target = player.transform;
+        streamer.Refresh(); // ja nasce com a rua pronta no primeiro frame
 
         BuildSky(cam);
 
@@ -226,17 +262,130 @@ public static class CatBootstrap
     }
 }
 
-/// Nuvem andando devagar pra esquerda; quando sai da tela, volta pela direita.
-public class SkyDrift : MonoBehaviour
+/// Rua sem fim: divide as faixas (calcada, meio-fio, rua) em pedacos de `chunk` unidades.
+/// Mantem prontos so os pedacos perto do gato: cria os da frente, apaga os de tras.
+/// Se o gato volta pro comeco (Play Again), recria os pedacos de la.
+public class TerrainStreamer : MonoBehaviour
 {
-    public float speed = 0.5f;
-    public float wrap = 30f; // metade da largura do "loop" das nuvens
-
-    void Update()
+    [System.Serializable]
+    public class Layer
     {
+        public string name;
+        public float top, bottom, tile, tileV = -1f, vOrigin, z;
+        public int order;
+        public Material material;
+    }
+
+    public Transform target;
+    public System.Collections.Generic.List<Layer> layers = new System.Collections.Generic.List<Layer>();
+    [Tooltip("Tamanho de cada pedaco de rua.")]
+    public float chunk = 50f;
+    [Tooltip("Quanto de rua fica pronta ATRAS do gato.")]
+    public float behind = 50f;
+    [Tooltip("Quanto de rua fica pronta NA FRENTE do gato (tem que passar da borda direita da tela).")]
+    public float ahead = 100f;
+    const float Step = 0.3f; // distancia entre os vertices (menor = curva mais lisa)
+
+    readonly System.Collections.Generic.Dictionary<int, GameObject> live =
+        new System.Collections.Generic.Dictionary<int, GameObject>();
+    readonly System.Collections.Generic.List<int> drop = new System.Collections.Generic.List<int>();
+
+    void Update() => Refresh();
+
+    public void Refresh()
+    {
+        if (target == null) return;
+        float x = target.position.x;
+        int first = Mathf.FloorToInt((x - behind) / chunk);
+        int last = Mathf.FloorToInt((x + ahead) / chunk);
+
+        // apaga o que saiu da janela
+        drop.Clear();
+        foreach (var k in live.Keys) if (k < first || k > last) drop.Add(k);
+        foreach (var k in drop)
+        {
+            foreach (var mf in live[k].GetComponentsInChildren<MeshFilter>()) Destroy(mf.sharedMesh);
+            Destroy(live[k]);
+            live.Remove(k);
+        }
+
+        // cria o que falta
+        for (int k = first; k <= last; k++)
+            if (!live.ContainsKey(k)) live[k] = Build(k);
+    }
+
+    GameObject Build(int k)
+    {
+        float from = k * chunk, to = from + chunk;
+        var root = new GameObject("Chunk " + k);
+        root.transform.SetParent(transform, false);
+        foreach (var l in layers)
+        {
+            var go = new GameObject(l.name);
+            go.transform.SetParent(root.transform, false);
+            go.transform.localPosition = new Vector3(0f, 0f, l.z);
+            go.AddComponent<MeshFilter>().sharedMesh =
+                CatTerrain.BuildBand(from, to, Step, l.top, l.bottom, l.tile, l.tileV, l.vOrigin);
+            var r = go.AddComponent<MeshRenderer>();
+            r.sharedMaterial = l.material;
+            r.sortingOrder = l.order;
+        }
+        return root;
+    }
+}
+
+/// Estica o sprite pra cobrir a tela inteira, em qualquer formato de celular (sem deformar).
+public class FitToCamera : MonoBehaviour
+{
+    public Camera cam;
+    SpriteRenderer sr;
+
+    void Awake() { sr = GetComponent<SpriteRenderer>(); }
+
+    void LateUpdate()
+    {
+        if (cam == null || sr == null || sr.sprite == null) return;
+        float h = cam.orthographicSize * 2f, w = h * cam.aspect;
+        var size = sr.sprite.bounds.size;
+        float s = Mathf.Max(w / size.x, h / size.y);
+        transform.localScale = new Vector3(s, s, 1f);
+    }
+}
+
+/// Camada de parallax: uma faixa que emenda nela mesma, repetida 3 vezes lado a lado.
+/// Anda pra esquerda com o vento e um pouco com a corrida (bem mais devagar que a rua).
+public class ParallaxLayer : MonoBehaviour
+{
+    [Tooltip("Quanto a camada acompanha a corrida. 0 = parada no ceu, 1 = anda junto com a rua.")]
+    public float follow = 0.05f;
+    [Tooltip("Vento: unidades por segundo que a camada anda sozinha (anda ate no menu).")]
+    public float drift = 0.4f;
+
+    Transform cam;
+    float width, wind;
+
+    public void Init(Transform camera, Sprite sprite, int order)
+    {
+        cam = camera;
+        width = sprite.bounds.size.x;
+        for (int i = -1; i <= 1; i++)
+        {
+            var go = new GameObject("Tile " + i);
+            go.transform.SetParent(transform, false);
+            go.transform.localPosition = new Vector3(i * width, 0f, 0f);
+            var r = go.AddComponent<SpriteRenderer>();
+            r.sprite = sprite;
+            r.sortingOrder = order;
+        }
+    }
+
+    void LateUpdate()
+    {
+        if (cam == null || width <= 0f) return;
+        wind += drift * Time.deltaTime;
+        float offset = cam.position.x * follow + wind;
         var p = transform.localPosition;
-        p.x -= speed * Time.deltaTime;
-        if (p.x < -wrap) p.x += wrap * 2f;
+        p.x = -Mathf.Repeat(offset, width);
         transform.localPosition = p;
     }
 }
@@ -252,21 +401,74 @@ public class CatCamera : MonoBehaviour
     [Tooltip("Rapidez com que a camera acompanha a descida do chao. Maior = mais grudada.")]
     public float followY = 5f;
 
-    bool snapNext;
+    [Header("Zoom")]
+    [Tooltip("Liga o zoom/subida da camera pra caber o gato. Desligado = camera como antes (so segue o chao).")]
+    public bool dynamicZoom = false; // desligado (Olavo: nao ajudou)
+    [Tooltip("Camera sobe pra caber o gato (perde o chao). Desligado: quem segura o gato e o teto da tela no CatRunner.")]
+    public bool keepCatInView = false;
+    [Tooltip("Tamanho normal da camera (metade da altura da tela, em unidades).")]
+    public float baseSize = 11f;
+    [Tooltip("Zoom maximo: 1.6 = no maximo 60% mais afastada que o normal.")]
+    public float maxZoom = 1.6f;
+    [Tooltip("Folga acima do gato quando a camera afasta pra caber ele.")]
+    public float topMargin = 2.5f;
+    [Tooltip("Quanto a velocidade afasta a camera: 0.15 = 15% mais afastada no teto de velocidade.")]
+    public float speedZoom = 0f; // desligado: so afasta se o gato fosse sair da tela (pedido do Olavo)
+    [Tooltip("Rapidez pra AFASTAR (alto = nunca perde o gato).")]
+    public float zoomOutSpeed = 6f;
+    [Tooltip("Rapidez pra VOLTAR ao normal (baixo = nao fica pulsando).")]
+    public float zoomInSpeed = 1.2f;
+
+    Camera cam;
+    CatRunner runner;
+    bool snapNext = true; // primeiro frame ja nasce no lugar certo (nao desliza de baixo)
     /// Pula direto pra posicao certa no proximo frame (usado quando o gato volta pro inicio).
     public void Snap() => snapNext = true;
 
     void LateUpdate()
     {
         if (target == null) return;
-        var p = transform.position;
+        if (cam == null) cam = GetComponent<Camera>();
+        if (runner == null) runner = target.GetComponent<CatRunner>();
+
         float tx = target.position.x + ahead;
-        // segue o CHAO embaixo do gato, nao o gato: no pulo a camera nao sobe junto
-        float ty = CatTerrain.Height(target.position.x) + height;
+        float ground = CatTerrain.Height(target.position.x);
+
+        // 1) zoom pela velocidade (um pouco): mais rapido = ve mais da ladeira chegando
+        float speed01 = runner != null && runner.running
+            ? Mathf.InverseLerp(runner.baseSpeed, runner.maxSpeed, runner.Speed) : 0f;
+        float want = baseSize * (1f + speedZoom * speed01);
+
+        // 2) zoom pra caber o gato: com a camera mirando height*k acima do chao, o topo da tela
+        //    fica em ground + size*(1 + height/baseSize). Se o gato passar disso, afasta.
+        float catTop = target.position.y + 1.5f + topMargin;
+        float k = 1f + height / baseSize;
+        want = Mathf.Max(want, (catTop - ground) / k);
+        want = Mathf.Clamp(want, baseSize, baseSize * maxZoom);
+        if (!dynamicZoom) want = baseSize;
+        if (!dynamicZoom && !keepCatInView) catTop = float.NegativeInfinity;
+
+        if (snapNext) cam.orthographicSize = want;
+        else
+        {
+            float rate = want > cam.orthographicSize ? zoomOutSpeed : zoomInSpeed;
+            cam.orthographicSize = Mathf.Lerp(cam.orthographicSize, want, Time.deltaTime * rate);
+        }
+        float size = cam.orthographicSize;
+
+        // segue o CHAO embaixo do gato (no pulo normal a camera nao sobe junto); a mira acima do
+        // chao cresce com o zoom pra o chao ficar no mesmo lugar da tela
+        float ty = ground + height * (size / baseSize);
+        // se o zoom chegou no maximo e o gato ainda nao cabe, sobe a camera (perde chao, nunca o gato)
+        ty = Mathf.Max(ty, catTop - size);
+
         if (snapNext) { snapNext = false; transform.position = new Vector3(tx, ty, -20f); return; }
+        var p = transform.position;
+        // segue suave, mas nunca deixa o gato passar do topo da tela
+        float ny = Mathf.Max(Mathf.Lerp(p.y, ty, Time.deltaTime * followY), catTop - size);
         transform.position = new Vector3(
             tx, // horizontal travado: o gato fica sempre no mesmo lugar da tela, em qualquer velocidade
-            Mathf.Lerp(p.y, ty, Time.deltaTime * followY),
+            ny,
             -20f);
     }
 }

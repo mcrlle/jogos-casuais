@@ -1,73 +1,104 @@
+using System.Collections.Generic;
 using UnityEngine;
 
-/// Terreno de rua: so DESCIDA e RETA, nunca sobe.
+/// Terreno de rua: so DESCIDA e RETA, nunca sobe. NAO TEM FIM.
 /// Trechos sorteados (reta ou descida com inclinacao variada), emendados com curva suave.
-/// A altura e a inclinacao ficam numa tabela pre-calculada, entao consultar e barato
-/// e a inclinacao sob o player e sempre exata.
+/// A altura e a inclinacao ficam numa tabela que vai CRESCENDO conforme alguem pergunta
+/// por um x mais a frente (o gato andando), entao consultar e barato e nunca acaba.
 public static class CatTerrain
 {
-    // area coberta pela tabela (o gato comeca em x = 0)
-    const float Start = -60f, End = 4200f, Res = 0.1f;
+    // comeco da tabela (o gato comeca em x = 0) e resolucao
+    const float Start = -60f, Res = 0.1f;
 
     // tuning do terreno (teste)
     const int Seed = 7;
-    const float FlatMin = 15f, FlatMax = 40f;        // comprimento das retas
-    const float DownMin = 25f, DownMax = 70f;        // comprimento das descidas
-    const float SlopeMin = 0.12f, SlopeMax = 0.45f;  // inclinacao da descida (~7 a ~24 graus)
+    const float FlatMin = 30f, FlatMax = 120f;       // comprimento das retas (antes 15-40)
+    // chance de MAIS UMA DESCIDA depois de uma descida: comeca em DownChanceStart (50/50) e, a cada
+    // descida seguida, cai um valor sorteado (StepMin..StepMax), nunca abaixo de DownChanceMin.
+    // Depois de uma reta volta pro comeco. Depois de reta sempre vem descida.
+    const float DownChanceStart = 0.5f, DownChanceStepMin = 0.05f, DownChanceStepMax = 0.15f, DownChanceMin = 0.10f;
+    const float DownMin = 40f, DownMax = 100f;       // comprimento de cada descida (antes 25-70)
+    const float SlopeMin = 0.1763f, SlopeMax = 0.8391f; // inclinacao da descida (10 a 40 graus, visual)
     const float Blend = 8f;                          // comprimento da curva de transicao
 
-    static float[] hTab, sTab;
+    // tabelas: altura, inclinacao e distancia percorrida AO LONGO da ladeira (pra textura)
+    static List<float> hTab, sTab, aTab;
 
-    static void Ensure()
+    // estado do sorteio dos trechos (continua de onde parou quando a tabela cresce)
+    static System.Random rng;
+    static float segStart, segEnd, prevSlope, segSlope;
+    static bool lastWasFlat;
+    static float downChance;
+
+    static float Rand(float a, float b) => a + (float)rng.NextDouble() * (b - a);
+
+    /// Garante que a tabela cobre ate x (e um pouco alem).
+    static void Ensure(float x)
     {
-        if (hTab != null) return;
-        int n = Mathf.CeilToInt((End - Start) / Res) + 1;
-        hTab = new float[n];
-        sTab = new float[n];
-
-        var rng = new System.Random(Seed);
-        float Rand(float a, float b) => a + (float)rng.NextDouble() * (b - a);
-
-        // comeca com uma reta, depois alterna; as vezes duas descidas seguidas
-        float segStart = Start, segEnd = 30f, prevSlope = 0f, segSlope = 0f;
-        bool lastWasFlat = true;
-
-        for (int i = 0; i < n; i++)
+        if (hTab == null)
         {
-            float x = Start + i * Res;
-            while (x >= segEnd)
-            {
-                prevSlope = segSlope;
-                bool flat = !lastWasFlat && rng.NextDouble() < 0.6;
-                segStart = segEnd;
-                segEnd = segStart + (flat ? Rand(FlatMin, FlatMax) : Rand(DownMin, DownMax));
-                segSlope = flat ? 0f : -Rand(SlopeMin, SlopeMax);
-                lastWasFlat = flat;
-            }
-            float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((x - segStart) / Blend));
-            sTab[i] = Mathf.Lerp(prevSlope, segSlope, t);
-            hTab[i] = i == 0 ? 0f : hTab[i - 1] + (sTab[i - 1] + sTab[i]) * 0.5f * Res;
+            hTab = new List<float>(1 << 16);
+            sTab = new List<float>(1 << 16);
+            aTab = new List<float>(1 << 16);
+            rng = new System.Random(Seed);
+            // comeca com uma reta; depois o sorteio decide (ver DownChance*)
+            segStart = Start; segEnd = 30f; prevSlope = 0f; segSlope = 0f; lastWasFlat = true;
+            downChance = DownChanceStart;
         }
+        int need = Mathf.Max(2, Mathf.CeilToInt((x - Start) / Res) + 2);
+        while (hTab.Count < need) Grow();
     }
 
-    static float Sample(float[] tab, float x)
+    /// Calcula a proxima casa da tabela.
+    static void Grow()
     {
-        float f = Mathf.Clamp((x - Start) / Res, 0f, tab.Length - 1.001f);
+        int i = hTab.Count;
+        float x = Start + i * Res;
+        while (x >= segEnd)
+        {
+            prevSlope = segSlope;
+            // depois de reta sempre vem descida; depois de descida, sorteia mais descida com downChance
+            bool flat = !lastWasFlat && rng.NextDouble() >= downChance;
+            if (flat) downChance = DownChanceStart;
+            else if (!lastWasFlat) downChance = Mathf.Max(DownChanceMin, downChance - Rand(DownChanceStepMin, DownChanceStepMax));
+            segStart = segEnd;
+            segEnd = segStart + (flat ? Rand(FlatMin, FlatMax) : Rand(DownMin, DownMax));
+            segSlope = flat ? 0f : -Rand(SlopeMin, SlopeMax);
+            lastWasFlat = flat;
+        }
+        float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((x - segStart) / Blend));
+        float s = Mathf.Lerp(prevSlope, segSlope, t);
+        if (i == 0) { sTab.Add(s); hTab.Add(0f); aTab.Add(0f); return; }
+        float dh = (sTab[i - 1] + s) * 0.5f * Res;
+        sTab.Add(s);
+        hTab.Add(hTab[i - 1] + dh);
+        aTab.Add(aTab[i - 1] + Mathf.Sqrt(Res * Res + dh * dh));
+    }
+
+    // Ensure ANTES de pegar a tabela: na primeira consulta ela ainda e null
+    static float Sample(int which, float x)
+    {
+        Ensure(x);
+        var tab = which == 0 ? hTab : which == 1 ? sTab : aTab;
+        float f = Mathf.Max(0f, (x - Start) / Res);
         int i = (int)f;
         return Mathf.Lerp(tab[i], tab[i + 1], f - i);
     }
 
-    // Ensure() ANTES de ler hTab/sTab: senao a tabela ainda e null quando e passada
-    public static float Height(float x) { Ensure(); return Sample(hTab, x); }
+    public static float Height(float x) => Sample(0, x);
 
     /// dy/dx: negativo = descendo (indo pra +x); nunca positivo
-    public static float Slope(float x) { Ensure(); return Sample(sTab, x); }
+    public static float Slope(float x) => Sample(1, x);
+
+    /// Distancia andada AO LONGO da ladeira desde o comeco (usada pra repetir a textura sem esticar).
+    public static float Arc(float x) => Sample(2, x);
 
     public static float AngleDeg(float x) => Mathf.Atan(Slope(x)) * Mathf.Rad2Deg;
 
     /// Faixa que acompanha a ladeira: em cada x vai de Height(x)+bottom ate Height(x)+top.
     /// A textura se repete a cada `tile` unidades MEDIDAS AO LONGO DA LADEIRA (comprimento
     /// de arco), entao numa descida ela nao estica: so se repete mais vezes.
+    /// Pedacos vizinhos emendam a textura sem costura (o u vem da distancia total, Arc).
     /// Na vertical, repete a cada `tileV` unidades (se nao passar, usa `tile`), contando a
     /// partir de `vOrigin` (passe o `bottom` pra textura comecar na base da faixa).
     public static Mesh BuildBand(float from, float to, float step, float top, float bottom, float tile,
@@ -78,15 +109,13 @@ public static class CatTerrain
         var v = new Vector3[n * 2];
         var uv = new Vector2[n * 2];
         var t = new int[(n - 1) * 6];
-        float arc = 0f, prevX = from, prevY = Height(from);
+        // tira voltas inteiras da textura do u (nao muda o desenho, so evita numeros enormes)
+        float uBase = Mathf.Floor(Arc(from) / tile) * tile;
         for (int i = 0; i < n; i++)
         {
-            float x = from + i * step;
+            float x = Mathf.Min(from + i * step, to);
             float h = Height(x);
-            if (i > 0) arc += Mathf.Sqrt((x - prevX) * (x - prevX) + (h - prevY) * (h - prevY));
-            prevX = x; prevY = h;
-
-            float u = arc / tile;
+            float u = (Arc(x) - uBase) / tile;
             v[i * 2]      = new Vector3(x, h + top, 0f);
             v[i * 2 + 1]  = new Vector3(x, h + bottom, 0f);
             uv[i * 2]     = new Vector2(u, (top - vOrigin) / tileV);
@@ -99,7 +128,6 @@ public static class CatTerrain
             t[o+3]=b+1; t[o+4]=b+2; t[o+5]=b+3;
         }
         var m = new Mesh { name = "CatTerrainBand" };
-        m.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
         m.vertices = v; m.uv = uv; m.triangles = t; m.RecalculateNormals(); m.RecalculateBounds();
         return m;
     }

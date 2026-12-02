@@ -13,7 +13,7 @@ public class GameMenu : MonoBehaviour
 {
     CatRunner runner;
     GameObject mainPanel, soonPanel, overPanel;
-    Text soonTitle;
+    Text soonTitle, overScore;
     Font font;
     Sprite rounded;
 
@@ -40,7 +40,7 @@ public class GameMenu : MonoBehaviour
     void ShowMain()  { mainPanel.SetActive(true);  soonPanel.SetActive(false); overPanel.SetActive(false); }
     void HideAll()   { mainPanel.SetActive(false); soonPanel.SetActive(false); overPanel.SetActive(false); }
     void ShowSoon(string title) { soonTitle.text = title; mainPanel.SetActive(false); soonPanel.SetActive(true); }
-    void ShowGameOver() { overPanel.SetActive(true); }
+    void ShowGameOver() { overScore.text = $"SCORE {runner.Score}"; overPanel.SetActive(true); }
 
     void OnPlay()      { HideAll(); runner.StartRun(); }
     void OnPlayAgain() { HideAll(); runner.ResetToStart(); runner.StartRun(); }
@@ -85,7 +85,8 @@ public class GameMenu : MonoBehaviour
 
         // game over
         overPanel = Panel(root, "GameOver", true);
-        Label(overPanel.transform, "YOU FELL!", 120, new Vector2(0f, 220f), new Vector2(1400f, 160f));
+        Label(overPanel.transform, "YOU FELL!", 120, new Vector2(0f, 280f), new Vector2(1400f, 160f));
+        overScore = Label(overPanel.transform, "SCORE 0", 64, new Vector2(0f, 160f), new Vector2(1000f, 90f));
         Button(overPanel.transform, "PLAY AGAIN", new Vector2(0f, 40f), OnPlayAgain);
         Button(overPanel.transform, "MENU", new Vector2(0f, -90f), OnMenu);
     }

@@ -13,14 +13,16 @@ using UnityEngine.InputSystem;
 public class CatRunner : MonoBehaviour
 {
     [Header("Velocidade base")]
-    public float baseSpeed = 16f;    // comeca nela e nunca fica abaixo
+    public float baseSpeed = 15f;    // comeca nela e nunca fica abaixo
     public bool limitSpeed = true;   // desligado = sem teto de velocidade
     public float maxSpeed = 50f;     // teto (so vale se limitSpeed estiver ligado)
 
     [Header("Extra da descida (volta aos poucos)")]
-    public float slopeGain = 28f;    // quanto a descida soma por segundo (x inclinacao)
+    public float slopeGain = 12f;          // quanto a descida soma por segundo (x inclinacao)
+    public float gainKneeDeg = 10f;        // ate esse angulo a ladeira acelera pelo angulo real
+    public float gainAngleScale = 0.567f;  // acima dele, cada grau na tela vale isso (40 na tela -> 27)
     [Range(0.01f, 3f)]
-    public float slopeReturn = 0.35f; // fracao do extra que some por segundo (maior = volta mais rapido)
+    public float slopeReturn = 0.4f; // fracao do extra que some por segundo (maior = volta mais rapido)
 
     [Header("Extra do boost (bem temporario)")]
     public float landBoost = 6f;     // quanto o boost soma ao aterrissar com rotacao completa
@@ -28,14 +30,23 @@ public class CatRunner : MonoBehaviour
     public float boostFall = 1.0f;   // segundos pra cair de cheio ate zero
 
     [Header("Pulo (DESIGN: tocou, pulou; altura sempre a mesma, nao carrega)")]
-    public float jumpForce = 12f;    // velocidade vertical do pulo (sempre igual)
+    public float jumpForce = 13.2f;  // era 12; +10% (pulo na reta mais vistoso)    // velocidade vertical do pulo (sempre igual)
     public float gravity = 24f;      // menor = mais tempo no ar
+    [Range(0f, 1f)]
+    public float jumpSlopeCarry = 0.25f; // ja testados: 0.85, 0.6, 0.5, 0.2
+    public bool screenCeiling = true;    // PROVISORIO: teto invisivel no topo da tela (o gato nunca sai por cima)
+    public float ceilingMargin = 0.8f;   // folga entre o topo do gato e o topo da tela
+    public float catHalfHeight = 1.6f;   // do centro do gato ate o topo da cabeca
+    public float jumpGapMax = 10f;
+    public float followLookAhead = 10f;  // distancia a frente que o acompanhamento olha (comeca a soltar antes da ladeira acabar)
+    public float followSmooth = 6f;      // rapidez com que o acompanhamento se ajusta quando a ladeira muda embaixo (no ar)       // teto do afastamento do chao no pulo de descida (a queda do chao que o gato nao acompanha) // quanto da descida o gato guarda ao pular (1 = pulo igual a reta, 0 = sai reto e fica no alto)
 
     [Header("Manobra e aterrissagem")]
     public bool enableFlip = true;      // segurar no ar = backflip (liberado de novo pelo Olavo)
-    public float flipSpeed = 450f;      // graus/s do backflip (era 200: nao dava volta completa numa reta) (positivo = anti-horario = backflip indo pra direita)
+    public float flipSpeed = 311f;      // era 450 -> 405 -> 385 -> 346 -> 311 (dificultando o mortal na reta)      // graus/s do backflip (era 200: nao dava volta completa numa reta) (positivo = anti-horario = backflip indo pra direita)
     public float flipHoldDelay = 0.15f; // segundos segurando antes do flip comecar: toque rapido = so pula
-    public float landTolerance = 45f;   // leniency: erro de angulo perdoado na aterrissagem, em graus
+    public float landTolerance = 45f;   // leniency: erro de angulo perdoado na aterrissagem, em graus (na reta)
+    public float slopeToleranceBonus = 15f; // graus a mais de perdao numa descida de 40 (proporcional a ladeira)
     [Tooltip("Altura acima dos patins onde fica o centro de giro do mortal (definido pelo CatBootstrap).")]
     public float pivotHeight = 1f;
 
@@ -44,7 +55,7 @@ public class CatRunner : MonoBehaviour
     [Tooltip("Restart = aterrissou torto, fim da corrida (tela Play Again / Menu). LoseExtra = perde todo o extra e segue correndo.")]
     public BadLanding badLanding = BadLanding.Restart;
 
-    float x, y, vy, angle, angVel, heldTime, airRotation;
+    float x, y, vy, followVy, angle, angVel, heldTime, airRotation;
     float slopeExtra, boostExtra, boostTimer;
     bool grounded = true, wasHeld;
     int falls;
@@ -63,7 +74,12 @@ public class CatRunner : MonoBehaviour
         }
     }
     public bool Grounded => grounded;
+    public bool Spinning => angVel != 0f; // girando agora (segurando no ar)
+    public bool Held => wasHeld;          // botao apertado neste frame
     public float LastLandDiff { get; private set; }
+    public int Score { get; private set; }   // pontos da corrida (zera no ResetToStart)
+    public int flipPoints = 100;             // pontos por mortal (por volta completa)
+    public float LastLandTolerance { get; private set; } = 45f;
 
     static bool Pressed()
     {
@@ -87,14 +103,12 @@ public class CatRunner : MonoBehaviour
 
         UpdateBoost(dt);
 
+        // extra da descida: vale no chao E no ar (no ar segue a ladeira que esta embaixo do gato,
+        // pra pular nao custar velocidade - pedido do Olavo)
+        UpdateSlopeExtra(dt);
+
         if (grounded)
         {
-            // extra da descida: ganha proporcional a inclinacao, perde uma porcentagem
-            float downhill = Mathf.Max(0f, -CatTerrain.Slope(x));
-            slopeExtra += downhill * slopeGain * dt;
-            slopeExtra -= slopeExtra * slopeReturn * dt;
-            slopeExtra = Mathf.Max(0f, slopeExtra);
-
             x += Speed * dt;
             y = CatTerrain.Height(x);
             angle = CatTerrain.AngleDeg(x);
@@ -103,24 +117,61 @@ public class CatRunner : MonoBehaviour
         }
         else
         {
-            // no ar a velocidade horizontal se mantem (so o boost continua seu relogio)
+            // no ar a velocidade horizontal segue a ladeira embaixo (UpdateSlopeExtra)
             vy -= gravity * dt;
             x += Speed * dt;
-            y += vy * dt;
+            // acompanhamento da ladeira segue o chao ATUAL embaixo do gato (suave): quando a
+            // descida vira reta, ele para de descer junto em vez de continuar caindo como na ladeira
+            followVy = Mathf.Lerp(followVy, FollowTarget(), Time.deltaTime * followSmooth);
+            y += (vy + followVy) * dt;
+
+            // PROVISORIO: teto invisivel no topo da tela, que acompanha a camera. O gato bate nele
+            // e nao sai por cima; se o teto desce (camera seguindo a ladeira), empurra o gato junto.
+            if (screenCeiling)
+            {
+                var cam = Camera.main;
+                if (cam != null)
+                {
+                    float ceiling = cam.transform.position.y + cam.orthographicSize - catHalfHeight - ceilingMargin;
+                    if (y > ceiling) { y = ceiling; if (vy + followVy > 0f) vy = -followVy; }
+                }
+            }
 
             // DESIGN: soltar = para de girar NA HORA (sem inercia), pra o jogador controlar o angulo
             angVel = (enableFlip && held && heldTime >= flipHoldDelay) ? flipSpeed : 0f;
             angle += angVel * dt;
             airRotation += Mathf.Abs(angVel) * dt;
 
-            // no ar (x, y) e o CENTRO do corpo: toca o chao quando o centro chega
-            // na altura que ele tem com o gato em pe (pivotHeight acima do chao)
-            float ground = CatTerrain.Height(x);
-            if (y - ground <= pivotHeight && vy < 0f) Land(ground);
+            // no ar (x, y) e o CENTRO do corpo. Onde os PATINS estariam se o gato pousasse agora, em pe na ladeira: o centro fica
+            // pivotHeight acima deles, na direcao perpendicular ao chao. Pousa quando o centro
+            // chega nessa altura, e passa a usar os patins como referencia SEM pular de lugar
+            // (antes o centro virava patins direto e o gato/camera davam um tranco).
+            float a = CatTerrain.AngleDeg(x) * Mathf.Deg2Rad;
+            float feetX = x + Mathf.Sin(a) * pivotHeight;
+            float ground = CatTerrain.Height(feetX);
+            if (y <= ground + Mathf.Cos(a) * pivotHeight && vy + followVy < 0f) Land(ground, feetX);
         }
 
         wasHeld = held;
         Place();
+    }
+
+    /// Extra da descida: ganha proporcional a inclinacao embaixo do gato, perde uma porcentagem
+    /// so fora da descida. Roda no chao e no ar.
+    void UpdateSlopeExtra(float dt)
+    {
+        float downhill = Mathf.Max(0f, -CatTerrain.Slope(x));
+        // a ladeira e desenhada mais ingreme do que acelera (pedido do Olavo: so visual).
+        // Ate gainKneeDeg acelera pelo angulo real; acima disso, cada grau vale gainAngleScale.
+        // Padrao: 10 graus = 10, 40 graus na tela = 10 + 30*0.567 = 27 (mesma faixa 10-27 de antes).
+        float realAngle = Mathf.Atan(downhill) * Mathf.Rad2Deg;
+        float gainAngle = realAngle <= gainKneeDeg ? realAngle
+                        : gainKneeDeg + (realAngle - gainKneeDeg) * gainAngleScale;
+        slopeExtra += Mathf.Tan(gainAngle * Mathf.Deg2Rad) * slopeGain * dt;
+        // so perde fora da descida: descendo, qualquer inclinacao soma (DESIGN: desce acelera,
+        // depois volta a base aos poucos)
+        if (downhill <= 0.001f) slopeExtra -= slopeExtra * slopeReturn * dt;
+        slopeExtra = Mathf.Max(0f, slopeExtra);
     }
 
     /// Posiciona o desenho a partir da fisica (x, y, angle).
@@ -159,25 +210,53 @@ public class CatRunner : MonoBehaviour
         // troca o ponto de referencia: dos patins pro centro do corpo (no ar gira em volta dele)
         Vector3 center = new Vector3(x, y, 0f) + Quaternion.Euler(0f, 0f, angle) * new Vector3(0f, pivotHeight, 0f);
         x = center.x; y = center.y;
-        vy = jumpForce; grounded = false; airRotation = 0f;
+        // guarda parte da descida que ja tinha: sem isso, pulando numa ladeira ingreme e rapida
+        // o chao cai embaixo do gato e ele fica la no alto (saia da tela)
+        // o pulo em si (vy) e sempre igual; o acompanhamento da ladeira (followVy) e separado
+        // e recalculado a cada frame no ar, olhando o chao que esta embaixo naquele momento
+        vy = jumpForce; followVy = FollowTarget(); grounded = false; airRotation = 0f;
     }
 
-    void Land(float ground)
+    /// Quanto o gato desce junto com a ladeira por segundo, no ar. O chao cai embaixo dele
+    /// velocidade x inclinacao por segundo; a parte que ele NAO acompanha vira distancia do chao
+    /// (com teto jumpGapMax). Na reta da zero: so sobra o arco normal do pulo.
+    float FollowTarget()
     {
-        float terrainAngle = CatTerrain.AngleDeg(x);
+        // olha um trecho A FRENTE (media da inclinacao de x ate x + followLookAhead): perto do
+        // fim da ladeira a reta ja entra na media e o acompanhamento comeca a soltar antes de chegar
+        const int Samples = 6;
+        float slope = 0f;
+        for (int i = 0; i < Samples; i++)
+            slope += Mathf.Max(0f, -CatTerrain.Slope(x + followLookAhead * i / (Samples - 1)));
+        slope /= Samples;
+        float groundFall = Speed * slope;
+        float gap = Mathf.Min((1f - jumpSlopeCarry) * groundFall, jumpGapMax);
+        return -(groundFall - gap);
+    }
+
+    void Land(float ground, float feetX)
+    {
+        float terrainAngle = CatTerrain.AngleDeg(feetX);
         float diff = Mathf.Abs(Mathf.DeltaAngle(angle, terrainAngle));
         LastLandDiff = diff;
+        // tolerancia cresce com a ladeira: 45 na reta, ~60 numa descida de 40 graus
+        float tol = landTolerance + slopeToleranceBonus * Mathf.Clamp01(Mathf.Abs(terrainAngle) / 40f);
+        LastLandTolerance = tol;
 
         // modo Restart: congela o gato torto onde caiu e avisa o menu (Play Again / Menu)
-        if (diff >= landTolerance && badLanding == BadLanding.Restart) { Crash(); return; }
+        if (diff >= tol && badLanding == BadLanding.Restart) { Crash(); return; }
 
-        y = ground; grounded = true; vy = 0f;
-        if (diff >= landTolerance)
+        x = feetX; y = ground; grounded = true; vy = 0f; // centro -> patins sem mudar de lugar
+        if (diff >= tol)
         {
             slopeExtra = 0f; boostExtra = 0f;        // LoseExtra: volta pra base
         }
         else if (airRotation >= 360f - landTolerance)
         {
+            // pontos: 100 por volta completa, multiplicado pelo numero de voltas
+            // (simples 100, duplo 2x2 = 400, triplo 3x3 = 900)
+            int flips = Mathf.FloorToInt((airRotation + landTolerance) / 360f);
+            Score += flipPoints * flips * flips;
             // DESIGN: aterrissar com rotacao completa da boost (so acontece com o flip ligado)
             boostExtra = landBoost; boostTimer = 0f;
         }
@@ -200,7 +279,7 @@ public class CatRunner : MonoBehaviour
     {
         running = false;
         x = 0f; y = CatTerrain.Height(x); vy = 0f;
-        slopeExtra = 0f; boostExtra = 0f; grounded = true;
+        slopeExtra = 0f; boostExtra = 0f; grounded = true; Score = 0;
         angle = CatTerrain.AngleDeg(x); angVel = 0f;
         var cam = Camera.main != null ? Camera.main.GetComponent<CatCamera>() : null;
         if (cam != null) cam.Snap();
@@ -209,15 +288,29 @@ public class CatRunner : MonoBehaviour
     [Tooltip("Mostra os textos de debug no canto da tela (velocidade, angulo, quedas...).")]
     public bool showDebug = false; // escondido por enquanto (pedido do Olavo)
 
+    public bool showSpeed = true; // velocidade sempre no canto superior esquerdo (teste do Olavo)
+
     void OnGUI()
     {
+        if (showSpeed)
+        {
+            var sp = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.UpperLeft, fontStyle = FontStyle.Bold };
+            var r = new Rect(16, 12, 300, 32);
+            sp.normal.textColor = Color.black; GUI.Label(new Rect(r.x + 2, r.y + 2, r.width, r.height), $"speed {Speed:0.0}", sp);
+            sp.normal.textColor = Color.white; GUI.Label(r, $"speed {Speed:0.0}", sp);
+            // pontos no canto superior direito, mesmo tamanho
+            sp.alignment = TextAnchor.UpperRight;
+            var rs = new Rect(Screen.width - 316, 12, 300, 32);
+            sp.normal.textColor = Color.black; GUI.Label(new Rect(rs.x + 2, rs.y + 2, rs.width, rs.height), $"score {Score}", sp);
+            sp.normal.textColor = Color.white; GUI.Label(rs, $"score {Score}", sp);
+        }
         if (!showDebug) return;
         var st = new GUIStyle(GUI.skin.label) { fontSize = 20 };
         GUI.Label(new Rect(16, 12, 900, 30),
             $"velocidade  {Speed:0.0}   =  base {baseSpeed:0}  +  descida {slopeExtra:0.0}  +  boost {boostExtra:0.0}", st);
         GUI.Label(new Rect(16, 40, 600, 30), $"inclinacao  {CatTerrain.AngleDeg(x):0.0}deg", st);
         GUI.Label(new Rect(16, 68, 600, 30), grounded ? "" : "NO AR", st);
-        GUI.Label(new Rect(16, 96, 900, 30), $"ultimo pouso  {LastLandDiff:0}deg de erro  (limite {landTolerance:0})   quedas {falls}", st);
+        GUI.Label(new Rect(16, 96, 900, 30), $"ultimo pouso  {LastLandDiff:0}deg de erro  (limite {LastLandTolerance:0})   quedas {falls}", st);
         GUI.Label(new Rect(16, 132, 700, 30), "tocar = pular  ·  segurar no ar = backflip  ·  pousou torto = volta pro inicio", st);
     }
 }

@@ -1,4 +1,4 @@
-﻿# Cat Runner
+﻿# CatRun (antes: Cat Runner)
 
 Jogo novo do Olavo (elusive fox). Iniciado em 2026-11-09.
 Auto-runner casual mobile em **Unity (C#)**, landscape, visão lateral 2D: um gato de
@@ -24,8 +24,11 @@ chão → pontuar e fazer combo. O terreno inclinado faz parte desse núcleo.
 - Na dúvida, pergunte.
 
 ## Objetivo atual
-Protótipo greybox do movimento: formas simples, sem arte, menu ou progressão.
-Todos os valores de tuning ficam num ScriptableObject para ajustar no Play Mode.
+Protótipo jogável do movimento, com arte placeholder (gato, céu, nuvens) e menu simples.
+Sem progressão. As regras e números atuais estão em `DESIGN.md` → "Regras atuais do
+protótipo". Os valores de tuning ficam como campos públicos nos componentes (`CatRunner`,
+`CatCamera`, `CatSkin`) e constantes em `CatTerrain`; dá para mexer no Inspector durante o
+Play, mas a mudança some ao sair (a cena é montada por código em `CatBootstrap`).
 Controles funcionando com toque **e** com mouse/teclado (para testar no editor).
 
 ## Contexto do dev
@@ -41,14 +44,17 @@ Programmer Pathway e do Lost in the Woods (ação top-down 2D).
       esquerda/direita; retrato desligado no ProjectSettings).
 - Celular de teste do Olavo: Android (Samsung), modo desenvolvedor ativado.
   Parte da equipe usa iPhone: build iOS exige Mac + Xcode.
-- [x] Projeto movido de `C:\Users\olavo_9bp7hdh\Cat Runner` para `D:\GitHub\cat-runner`
-      (C: estava cheio). `Library/` e `Temp/` não vieram; o Unity regenera.
-- [x] Unity Hub aponta para `D:\GitHub\cat-runner`
-- [x] `git init` feito
-- [ ] Remote do GitHub (o Olavo vai criar)
-- [ ] Controller greybox (etapa 4). Os scripts em `Assets/Scripts/` (`CatBootstrap`,
-      `CatRunner`, `CatTerrain`) são um mini-protótipo anterior que **não segue** o
-      DESIGN.md e podem ser reescritos à vontade.
+- [x] Projeto agora em `C:\Users\olavo_9bp7hdh\Documents\GitHub\Jogos-Casuais`
+      (antes `D:\GitHub\cat-runner`). Commits o Olavo faz.
+- [x] Controller jogável (`CatRunner`): pulo, mortal, aterrissagem por ângulo, velocidade
+      com descida e boost.
+- [x] Terreno infinito por código (`CatTerrain` + `TerrainStreamer`).
+- [x] Câmera (`CatCamera`), céu e nuvens em parallax (`Assets/Parallax`), menu (`GameMenu`).
+- [x] Animação placeholder do gato (`CatSkin`): passada e pulo. Sprites em
+      `Assets/Sprites/Resources`.
+- [ ] Deslize (glide) por velocidade.
+- [ ] Pontos e combo.
+- [ ] Cena montada no editor / Animator (hoje tudo nasce por código no Play).
 
 ## Regra de trabalho
 Pedir autorização e apresentar o plano antes de alterar arquivos.

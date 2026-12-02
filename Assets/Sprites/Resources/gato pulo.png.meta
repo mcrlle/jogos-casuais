@@ -1,0 +1,1755 @@
+fileFormatVersion: 2
+guid: febdcc15f87957945a73b59be819e048
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1376511754577347565
+    second: gato pulo_0
+  - first:
+      213: 4729324924234455665
+    second: gato pulo_1
+  - first:
+      213: 3378687226690997377
+    second: gato pulo_2
+  - first:
+      213: -8391800203622599223
+    second: gato pulo_3
+  - first:
+      213: -8740480042526570606
+    second: gato pulo_4
+  - first:
+      213: -6756088507099166460
+    second: gato pulo_5
+  - first:
+      213: -5106783528003135390
+    second: gato pulo_6
+  - first:
+      213: -7095743662251512078
+    second: gato pulo_7
+  - first:
+      213: -3265163885202401994
+    second: gato pulo_8
+  - first:
+      213: -4104996138757383050
+    second: gato pulo_9
+  - first:
+      213: -1448370510357285465
+    second: gato pulo_10
+  - first:
+      213: 2339555114627706781
+    second: gato pulo_11
+  - first:
+      213: -1885504528829089503
+    second: gato pulo_12
+  - first:
+      213: -5774004885173588850
+    second: gato pulo_13
+  - first:
+      213: -3995756768344161004
+    second: gato pulo_14
+  - first:
+      213: 5016775717831114134
+    second: gato pulo_15
+  - first:
+      213: -851404953950036033
+    second: gato pulo_16
+  - first:
+      213: -3686554716450491787
+    second: gato pulo_17
+  - first:
+      213: -5790559018602592399
+    second: gato pulo_18
+  - first:
+      213: 571116183263341127
+    second: gato pulo_19
+  - first:
+      213: -1235715634176931367
+    second: gato pulo_20
+  - first:
+      213: -8023605575958576468
+    second: gato pulo_21
+  - first:
+      213: -2685582645995132829
+    second: gato pulo_22
+  - first:
+      213: -2479569345775248431
+    second: gato pulo_23
+  - first:
+      213: 7446781095172124270
+    second: gato pulo_24
+  - first:
+      213: -9181688999541097590
+    second: gato pulo_25
+  - first:
+      213: 5787268148498600132
+    second: gato pulo_26
+  - first:
+      213: -6017657162017768608
+    second: gato pulo_27
+  - first:
+      213: 874849465442178557
+    second: gato pulo_28
+  - first:
+      213: -4555726486909303211
+    second: gato pulo_29
+  - first:
+      213: 7514726049240631615
+    second: gato pulo_30
+  - first:
+      213: 7731752270764804791
+    second: gato pulo_31
+  - first:
+      213: 3203482910823428022
+    second: gato pulo_32
+  - first:
+      213: -3341197342603837983
+    second: gato pulo_33
+  - first:
+      213: -1608440221117543264
+    second: gato pulo_34
+  - first:
+      213: -2351228586556061256
+    second: gato pulo_35
+  - first:
+      213: -7061901170585636675
+    second: gato pulo_36
+  - first:
+      213: 7572197364237812776
+    second: gato pulo_37
+  - first:
+      213: 3150386778278026035
+    second: gato pulo_38
+  - first:
+      213: -8311135249814097292
+    second: gato pulo_39
+  - first:
+      213: -7254677311047601316
+    second: gato pulo_40
+  - first:
+      213: -3866864959390205827
+    second: gato pulo_41
+  - first:
+      213: -2565601205963126063
+    second: gato pulo_42
+  - first:
+      213: -3424789131093118603
+    second: gato pulo_43
+  - first:
+      213: 571639181682279913
+    second: gato pulo_44
+  - first:
+      213: -4738006483621459298
+    second: gato pulo_45
+  - first:
+      213: 8297030946279058815
+    second: gato pulo_46
+  - first:
+      213: -3045265440428096179
+    second: gato pulo_47
+  - first:
+      213: 2341266768570187972
+    second: gato pulo_48
+  - first:
+      213: -1727709146922309441
+    second: gato pulo_49
+  - first:
+      213: 1133403487846428405
+    second: gato pulo_50
+  - first:
+      213: 8909300341472113246
+    second: gato pulo_51
+  - first:
+      213: -4363822079754819882
+    second: gato pulo_52
+  - first:
+      213: 6337963973106438757
+    second: gato pulo_53
+  - first:
+      213: -4061071966011250476
+    second: gato pulo_54
+  - first:
+      213: 8910056571993005666
+    second: gato pulo_55
+  - first:
+      213: 2049063742537040878
+    second: gato pulo_56
+  - first:
+      213: -4551471291577568448
+    second: gato pulo_57
+  - first:
+      213: -9106331085699185317
+    second: gato pulo_58
+  - first:
+      213: -8737307965940558753
+    second: gato pulo_59
+  - first:
+      213: 6988158842731533780
+    second: gato pulo_60
+  - first:
+      213: -73185836268497843
+    second: gato pulo_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: gato pulo_0
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 333
+        width: 554
+        height: 871
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de38bb0d52a5a1310800000000000000
+      internalID: 1376511754577347565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_1
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 947
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17a556826ffe1a140800000000000000
+      internalID: 4729324924234455665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_2
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 919
+        width: 52
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18c0112b12283ee20800000000000000
+      internalID: 3378687226690997377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_3
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 907
+        width: 17
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c5360d2d265a8b80800000000000000
+      internalID: -8391800203622599223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_4
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 1048
+        width: 95
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29700dad5b393b680800000000000000
+      internalID: -8740480042526570606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_5
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 982
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 409414f4c4d8d32a0800000000000000
+      internalID: -6756088507099166460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_6
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 964
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2689e8c207f0129b0800000000000000
+      internalID: -5106783528003135390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_7
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 1156
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fee44aebbad68d90800000000000000
+      internalID: -7095743662251512078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_8
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 1156
+        width: 69
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6359319febecfa2d0800000000000000
+      internalID: -3265163885202401994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_9
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 1098
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67c1401d2cf1807c0800000000000000
+      internalID: -4104996138757383050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_10
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 1068
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a5b003d1ba56ebe0800000000000000
+      internalID: -1448370510357285465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_11
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 899
+        width: 221
+        height: 334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9f25d33bf4c77020800000000000000
+      internalID: 2339555114627706781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_12
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 1058
+        width: 28
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12970c0fe9755d5e0800000000000000
+      internalID: -1885504528829089503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_13
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 1091
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8cabdf162d9edfa0800000000000000
+      internalID: -5774004885173588850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_14
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 1000
+        width: 20
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 415cbfdb3683c88c0800000000000000
+      internalID: -3995756768344161004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_15
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 972
+        width: 28
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69df0237fea2f9540800000000000000
+      internalID: 5016775717831114134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_16
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 666
+        width: 490
+        height: 573
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbfdccf84b33f24f0800000000000000
+      internalID: -851404953950036033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_17
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 1104
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5727de0840ab6dcc0800000000000000
+      internalID: -3686554716450491787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_18
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 1010
+        width: 37
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1770245904dc3afa0800000000000000
+      internalID: -5790559018602592399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_19
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 996
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74a63ec84230de700800000000000000
+      internalID: 571116183263341127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_20
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 953
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d9cc758d2bd9dee0800000000000000
+      internalID: -1235715634176931367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_21
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 811
+        width: 58
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca245235d3d66a090800000000000000
+      internalID: -8023605575958576468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_22
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 0
+        width: 590
+        height: 583
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 368a182ffc4eabad0800000000000000
+      internalID: -2685582645995132829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_23
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 377
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1db5e1d31dcc69dd0800000000000000
+      internalID: -2479569345775248431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_24
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 821
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6e24d983f7485760800000000000000
+      internalID: 7446781095172124270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_25
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 823
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8bbd386086149080800000000000000
+      internalID: -9181688999541097590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_26
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 268
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c0113308b1805050800000000000000
+      internalID: 5787268148498600132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_27
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 472
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06b78dda1bcfc7ca0800000000000000
+      internalID: -6017657162017768608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_28
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 471
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df51f9324f6142c00800000000000000
+      internalID: 874849465442178557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_29
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 495
+        width: 21
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 556ceedb5eec6c0c0800000000000000
+      internalID: -4555726486909303211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_30
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 513
+        width: 33
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f39cc5de68ba94860800000000000000
+      internalID: 7514726049240631615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_31
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 580
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ba8146c9b3bc4b60800000000000000
+      internalID: 7731752270764804791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_32
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 230
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bf2aaf0cbe057c20800000000000000
+      internalID: 3203482910823428022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_33
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 491
+        width: 34
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ed7e9528bea1a1d0800000000000000
+      internalID: -3341197342603837983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_34
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 192
+        width: 30
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ac86d9042cada9e0800000000000000
+      internalID: -1608440221117543264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_35
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 251
+        width: 36
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b90590de02ce5fd0800000000000000
+      internalID: -2351228586556061256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 254
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db0f3580d461ffd90800000000000000
+      internalID: -7061901170585636675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_37
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 425
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8244b803269d51960800000000000000
+      internalID: 7572197364237812776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_38
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 513
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33b5958551c68bb20800000000000000
+      internalID: 3150386778278026035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_39
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 528
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4727a9a468ae8ac80800000000000000
+      internalID: -8311135249814097292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_40
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 210
+        width: 137
+        height: 639
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c53fbea2c65325b90800000000000000
+      internalID: -7254677311047601316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_41
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 337
+        width: 66
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7834259ec2265ac0800000000000000
+      internalID: -3866864959390205827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_42
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 592
+        width: 46
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1da014bdb47256cd0800000000000000
+      internalID: -2565601205963126063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_43
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 41
+        width: 494
+        height: 521
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 571739a3e64b870d0800000000000000
+      internalID: -3424789131093118603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_44
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 355
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e50edb9ecedee700800000000000000
+      internalID: 571639181682279913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_45
+      rect:
+        serializedVersion: 2
+        x: 733
+        y: 389
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9ace38c4383f3eb0800000000000000
+      internalID: -4738006483621459298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_46
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 640
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7de263afa9f42370800000000000000
+      internalID: 8297030946279058815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_47
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 375
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d458288673b0db5d0800000000000000
+      internalID: -3045265440428096179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_48
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 529
+        width: 29
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c08d01b8b9dd7020800000000000000
+      internalID: 2341266768570187972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_49
+      rect:
+        serializedVersion: 2
+        x: 1013
+        y: 562
+        width: 109
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb8a0864fa1f508e0800000000000000
+      internalID: -1727709146922309441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_50
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 487
+        width: 34
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fe66489778aabf00800000000000000
+      internalID: 1133403487846428405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_51
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 641
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5236b2057134ab70800000000000000
+      internalID: 8909300341472113246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_52
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 274
+        width: 92
+        height: 201
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d6253160f69073c0800000000000000
+      internalID: -4363822079754819882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_53
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 556
+        width: 82
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5629b3057a8f4f750800000000000000
+      internalID: 6337963973106438757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_54
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 499
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d82a9a309c24a7c0800000000000000
+      internalID: -4061071966011250476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_55
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 467
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26e1746ae31e6ab70800000000000000
+      internalID: 8910056571993005666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_56
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 469
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee38d001e9cbf6c10800000000000000
+      internalID: 2049063742537040878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_57
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 162
+        width: 116
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 043712c99fce5d0c0800000000000000
+      internalID: -4551471291577568448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_58
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 184
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b558dcdff10df9180800000000000000
+      internalID: -9106331085699185317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_59
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 111
+        width: 48
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f541cec72b8deb680800000000000000
+      internalID: -8737307965940558753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_60
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 117
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d5940f417deaf060800000000000000
+      internalID: 6988158842731533780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato pulo_61
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 71
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4450a2aeddfbfef0800000000000000
+      internalID: -73185836268497843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      gato pulo_0: 1376511754577347565
+      gato pulo_1: 4729324924234455665
+      gato pulo_10: -1448370510357285465
+      gato pulo_11: 2339555114627706781
+      gato pulo_12: -1885504528829089503
+      gato pulo_13: -5774004885173588850
+      gato pulo_14: -3995756768344161004
+      gato pulo_15: 5016775717831114134
+      gato pulo_16: -851404953950036033
+      gato pulo_17: -3686554716450491787
+      gato pulo_18: -5790559018602592399
+      gato pulo_19: 571116183263341127
+      gato pulo_2: 3378687226690997377
+      gato pulo_20: -1235715634176931367
+      gato pulo_21: -8023605575958576468
+      gato pulo_22: -2685582645995132829
+      gato pulo_23: -2479569345775248431
+      gato pulo_24: 7446781095172124270
+      gato pulo_25: -9181688999541097590
+      gato pulo_26: 5787268148498600132
+      gato pulo_27: -6017657162017768608
+      gato pulo_28: 874849465442178557
+      gato pulo_29: -4555726486909303211
+      gato pulo_3: -8391800203622599223
+      gato pulo_30: 7514726049240631615
+      gato pulo_31: 7731752270764804791
+      gato pulo_32: 3203482910823428022
+      gato pulo_33: -3341197342603837983
+      gato pulo_34: -1608440221117543264
+      gato pulo_35: -2351228586556061256
+      gato pulo_36: -7061901170585636675
+      gato pulo_37: 7572197364237812776
+      gato pulo_38: 3150386778278026035
+      gato pulo_39: -8311135249814097292
+      gato pulo_4: -8740480042526570606
+      gato pulo_40: -7254677311047601316
+      gato pulo_41: -3866864959390205827
+      gato pulo_42: -2565601205963126063
+      gato pulo_43: -3424789131093118603
+      gato pulo_44: 571639181682279913
+      gato pulo_45: -4738006483621459298
+      gato pulo_46: 8297030946279058815
+      gato pulo_47: -3045265440428096179
+      gato pulo_48: 2341266768570187972
+      gato pulo_49: -1727709146922309441
+      gato pulo_5: -6756088507099166460
+      gato pulo_50: 1133403487846428405
+      gato pulo_51: 8909300341472113246
+      gato pulo_52: -4363822079754819882
+      gato pulo_53: 6337963973106438757
+      gato pulo_54: -4061071966011250476
+      gato pulo_55: 8910056571993005666
+      gato pulo_56: 2049063742537040878
+      gato pulo_57: -4551471291577568448
+      gato pulo_58: -9106331085699185317
+      gato pulo_59: -8737307965940558753
+      gato pulo_6: -5106783528003135390
+      gato pulo_60: 6988158842731533780
+      gato pulo_61: -73185836268497843
+      gato pulo_7: -7095743662251512078
+      gato pulo_8: -3265163885202401994
+      gato pulo_9: -4104996138757383050
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
