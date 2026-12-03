@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// Prototipo do movimento: pular, (girar), aterrissar pelo angulo, terreno so desce ou reto.
@@ -18,11 +18,11 @@ public class CatRunner : MonoBehaviour
     public float maxSpeed = 50f;     // teto (so vale se limitSpeed estiver ligado)
 
     [Header("Extra da descida (volta aos poucos)")]
-    public float slopeGain = 12f;          // quanto a descida soma por segundo (x inclinacao)
+    public float slopeGain = 48f;          // quanto a descida soma por segundo (x inclinacao) (era 12, depois 36; 48 em 2026-12-04)
     public float gainKneeDeg = 10f;        // ate esse angulo a ladeira acelera pelo angulo real
     public float gainAngleScale = 0.567f;  // acima dele, cada grau na tela vale isso (40 na tela -> 27)
     [Range(0.01f, 3f)]
-    public float slopeReturn = 0.2f; // fracao do extra que some por segundo na reta (era 0.4; "levemente")
+    public float slopeReturn = 0.07f; // fracao do extra que some por segundo na reta (era 0.2, antes 0.4)
 
     [Header("Extra do boost (bem temporario)")]
     public float landBoost = 6f;     // quanto o boost soma ao aterrissar com rotacao completa
@@ -326,6 +326,21 @@ public class CatRunner : MonoBehaviour
             var rs = new Rect(Screen.width - 316, 12, 300, 32);
             sp.normal.textColor = Color.black; GUI.Label(new Rect(rs.x + 2, rs.y + 2, rs.width, rs.height), $"score {Score}", sp);
             sp.normal.textColor = Color.white; GUI.Label(rs, $"score {Score}", sp);
+        }
+        // TESTE do Olavo (CatTerrain.TestMode): grau de cada descida escrito em cima dela
+        if (CatTerrain.TestMode && Camera.main != null)
+        {
+            var cam = Camera.main;
+            var tst = new GUIStyle(GUI.skin.label) { fontSize = 28, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter };
+            foreach (var d in CatTerrain.Descents)
+            {
+                float mid = (d.x + d.y) * 0.5f;
+                Vector3 sp3 = cam.WorldToScreenPoint(new Vector3(mid, CatTerrain.Height(d.x) + 2.5f, 0f));
+                if (sp3.x < -100 || sp3.x > Screen.width + 100) continue;
+                var r = new Rect(sp3.x - 60, Screen.height - sp3.y - 20, 120, 40);
+                tst.normal.textColor = Color.black; GUI.Label(new Rect(r.x + 2, r.y + 2, r.width, r.height), $"{d.z:0.0}°", tst);
+                tst.normal.textColor = Color.yellow; GUI.Label(r, $"{d.z:0.0}°", tst);
+            }
         }
         if (!showDebug) return;
         var st = new GUIStyle(GUI.skin.label) { fontSize = 20 };

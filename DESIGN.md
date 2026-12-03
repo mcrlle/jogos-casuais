@@ -76,21 +76,33 @@ Inspector durante o Play, mas lá a mudança some quando o Play termina.
 ### Terreno (`CatTerrain.cs`)
 - **Infinito**, gerado por sorteio com semente fixa (o mapa é igual em toda partida).
 - Só **reta** e **descida**, nunca subida.
-- **Depois de uma reta**, só **40%** de chance de descida (testado 35%); senão emenda outra reta (rua mais
-  longa). Antes sempre vinha descida.
+- **Chance de descida crescente (2026-12-04):** depois de cada reta sorteia descida; a chance
+  começa em **0%** e sobe **+15 pontos** a cada reta sem descida (0, 15, 30, 45… 100%). Veio
+  descida, volta a 0%. Continua loteria, mas sem descida colada nem buracos enormes.
+  Simulado: **~20 s** entre descidas (média e mediana iguais), 80% entre ~10 e ~32 s, maior
+  visto 44 s. Antes: chance fixa de 40% (testado 35%), média 12,7 s mas mediana 9 s e buracos
+  de até ~95 s (o jogador ficava 40 s sem descida). Antes disso sempre vinha descida.
 - **Mundo mais reto (reformulação de 2026-12-03, discussão do grupo):** ruas retas longas,
   descidas mais curtas e raras.
-- **Depois de uma descida**, sorteia se vem outra descida ou uma reta:
-  - a chance de mais uma descida começa em **30%** (era 50%);
-  - a cada descida seguida, cai um valor **sorteado entre 5 e 15 pontos**;
-  - nunca fica abaixo de **10%**;
-  - depois de uma reta, volta para 30%.
-- Descidas seguidas emendam numa descida só, que muda de inclinação no meio (curva suave
-  de 8 unidades entre trechos).
-- **Comprimento:** retas de **80 a 200** (era 30–120), cada descida de **30 a 70** (era 40–100).
+- **Depois de uma descida, sempre reta** (2026-12-04). Antes sorteava mais descida (chance
+  começando em 30%, caindo 5–15 pontos a cada descida seguida, mínimo 10%) e as descidas
+  emendavam numa só com mudança de inclinação no meio; ficava estranho. Curva suave de 8
+  unidades entre trechos.
+- **Comprimento:** retas de **100 a 200** (2026-12-04; testados 60–180, 80–180, 80–200; antes
+  30–120), cada descida de **30 a 70** (era 40–100). Cada descida dura ~1,2 s.
   A primeira reta tem 60, para o gato patinar até o cruzeiro.
-- **Inclinação das descidas:** de **10° a 40°** (sorteio contínuo pela inclinação, por isso as
-  íngremes saem um pouco mais: ~28% entre 10–20°, ~32% entre 20–30°, ~40% entre 30–40°).
+- **A rua visível sempre cabe na tela (2026-12-04):** nenhum trecho de **42** (a rua visível
+  à frente do gato) pode cair mais de **11,5**, somando descidas emendadas e a curva de
+  transição. Descida íngreme sai **curta** (até 10 de comprimento), descida longa sai
+  **suave**; se não cabe nem a mais suave, vira reta. Simulado: pior queda numa tela ~13,7
+  (cabe até 14,5). Com 10–25°: ~32% entre 10–15° (média 48 de comprimento), ~33% entre
+  15–20° (média 33), ~35% entre 20–25° (média 24).
+  - Testado e revertido (2026-12-04): zoom-out da câmera (opção 2) com gerador liberando
+    queda de 21 em 62 (íngremes com média 25). A câmera dava tranco nas íngremes.
+- **Inclinação das descidas:** de **10° a 25°** (2026-12-04; antes 10–40°: com a regra de
+  caber na tela, as de 30–40° ficavam com ~10–16 de comprimento e viravam degrau). A conta de
+  aceleração não mudou: a de 25° acelera como uma de ~18,5° (antes a de 40° acelerava como 27°).
+- **Sem descidas emendadas (2026-12-04):** depois de uma descida, sempre vem reta.
 
 ### Velocidade (`CatRunner.cs`)
 - **Reformulação (2026-12-03):** o gato tem **aceleração própria de patins**. Velocidade =
@@ -99,12 +111,18 @@ Inspector durante o Play, mas lá a mudança some quando o Play termina.
   cruzeiro: forte parado (30/s), mais suave perto dos 25 (mínimo 6/s). Começa a corrida do
   **0** e chega a 25 em ~2 s. No ar não empurra.
 - **Teto: 50.**
-- **Descida:** soma velocidade a cada segundo = `ganho (12) × inclinação`.
+- **Descida:** soma velocidade a cada segundo = `ganho (48) × inclinação` (2026-12-04; era
+  12, testado 36). O ganho é a velocidade por segundo numa descida de 45° (não existe no
+  jogo); na de 25° dá ~+16/s. Cada descida soma ~+10 a +20.
   - A ladeira é **mais íngreme na tela do que acelera**: até 10° acelera pelo ângulo real;
-    acima disso cada grau vale 0,567. Uma descida de 40° acelera como uma de 27°.
+    acima disso cada grau vale 0,567. A de 25° acelera como uma de ~18,5°.
   - Descendo, **o gato não perde nada**: qualquer descida, até a suave, aumenta a velocidade.
-- **Fora da descida (reta):** perde **20% do extra por segundo** (era 40%), voltando ao
-  cruzeiro devagar ("levemente diminuir"). Nunca cai abaixo do cruzeiro.
+- **Fora da descida (reta):** perde **7% do extra por segundo** (2026-12-04; era 20%, antes
+  40%): o embalo cai pela metade em ~10 s. Nunca cai abaixo do cruzeiro.
+- **Meta de velocidade (Olavo, 2026-12-04):** a maior parte do tempo em 30–35, às vezes 40,
+  um pouquinho no 50. Simulado (sem pulos nem boost), tempo em cada faixa: 25–30 **18%**,
+  30–35 **38%**, 35–40 **31%**, 40–45 **11%**, 45–50 **1%**, teto ~0,1%; média ~34,4.
+  (Com ganho 12 / perda 20%: média ~26,6, quase só no cruzeiro.)
 - **No ar:** a velocidade segue a ladeira que está **embaixo do gato**, como se ele ainda
   estivesse no chão. Pular nunca custa velocidade.
 - **Boost:** aterrissar com rotação completa soma **+6**, que fica cheio **1 s** e cai **2 por
@@ -149,15 +167,23 @@ Inspector durante o Play, mas lá a mudança some quando o Play termina.
 - Horizontal travada no gato: ele fica sempre a **15% da largura** da tela, a partir
   da esquerda (em qualquer formato de celular; `Cat Screen X`). Antes: ~17%, 20%, 25% e ~30%.
 - Vertical segue **o chão**, não o gato: no pulo, a câmera não sobe junto.
-  - **Antecipa a descida (2026-12-03):** mira o chão **12 unidades à frente** do gato (~meio da
-    tela). Chegando numa descida, a câmera já começa a baixar; volta ao normal quando o trecho
-    à frente vira reta. Baixa no máximo **10** abaixo do chão do gato (`Descent Look Ahead`,
-    `Max Descent Drop`).
+  - **REGRA: o jogador sempre vê a rua inteira na frente do gato (2026-12-04).** A câmera
+    mira o chão na **borda direita da tela** (o ponto mais baixo da rua visível, já que o
+    terreno só desce) e deixa a borda de baixo da rua no pé da tela ali. Na reta fica igual a
+    antes; chegando uma descida, a câmera já baixa; voltando à reta, volta. O gato sobe na
+    tela durante a descida. **Suave (2026-12-04):** a altura acelera e freia (`Smooth Y`
+    0,35 s) e mira o chão de 0,4 s à frente (`Lead Y`), pra começar a descer antes; antes
+    descia na hora e dava tranco. Custo: a ponta da rua pode escapar um instante nas íngremes. Segurança: o gato no chão nunca sai por
+    cima (`Cat Top Room` = 4,5).
+  - Substituiu a "antecipação" de 2026-12-03 (mirava 12 à frente, baixava no máximo 10).
 - **Zoom no gato:** campo `Zoom` na CatCamera, mexível no Play (1 = tela de 22 de altura).
   Em **1,1** (escolhido no teste). A rua continua colada no pé da tela, as nuvens e a antecipação da
   descida escalam junto. x2 foi testado e revertido (perto demais).
 - **Zoom dinâmico** (afastar quando o gato fosse sair da tela) foi testado e **desligado**:
   não ajudou. Fica no código, desligado (`Dynamic Zoom`).
+- **Zoom-out pra caber a rua** (opção 2, 2026-12-04): testado e **revertido**. A câmera
+  descendo na hora pra seguir a borda direita dava tranco nas íngremes; suavizar exigiria a
+  câmera descer antes (rua "flutuando", precisaria chão embaixo da rua) ou o zoom "respirar".
 - **PROVISÓRIO — teto invisível no topo da tela:** acompanha a câmera; o gato bate nele e
   não sai por cima. Se a câmera desce seguindo a ladeira, o teto empurra o gato para baixo
   junto. A câmera nunca perde o chão. Chave `Screen Ceiling` no `CatRunner`.

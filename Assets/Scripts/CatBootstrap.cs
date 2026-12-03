@@ -201,7 +201,7 @@ public static class CatBootstrap
 
         // TESTE DE TEXTURA: faixas geradas por codigo, seguindo a ladeira (so desce ou reta).
         // SO RUA: o gato anda no asfalto (linha Height(x)), na pista da frente. A borda de baixo
-        // da rua fica no pe da tela (a camera e ajustada pra isso, ver follow.height).
+        // da rua fica no pe da tela (a CatCamera cuida disso, ver streetBottom).
         // Quando a artista entregar a tira de verdade, troca LaneLines() pela dela.
         // SEM FIM: as faixas sao feitas em pedacos; o TerrainStreamer cria os da frente
         // e apaga os que ficaram pra tras (ver classe la embaixo).
@@ -404,13 +404,17 @@ public class CatCamera : MonoBehaviour
              "A camera deixa essa borda no pe da tela.")]
     public float streetBottom = -1f;
     [HideInInspector] public float height = 10f; // calculado a cada frame pelo zoom e streetBottom
-    [Tooltip("Quanto a frente do gato a camera olha o chao (em zoom 1; escala com o zoom). " +
-             "Maior = comeca a baixar mais cedo na descida (12 = mais ou menos o meio da tela).")]
-    public float descentLookAhead = 12f;
-    [Tooltip("O maximo que a camera baixa abaixo do chao do gato na descida (em zoom 1; escala com o zoom).")]
-    public float maxDescentDrop = 10f;
-    [Tooltip("Rapidez com que a camera acompanha a descida do chao. Maior = mais grudada.")]
+    [Tooltip("Espaco que o gato precisa acima do chao dele pra nao sair por cima da tela (corpo + folga). " +
+             "Se a rua a frente nao couber junto, o gato tem prioridade (o gerador do terreno evita isso).")]
+    public float catTopRoom = 4.5f;
+    [Tooltip("Rapidez com que a camera SOBE quando precisa (so acontece mexendo no zoom).")]
     public float followY = 5f;
+    [Tooltip("Suavizacao da altura da camera, em segundos (aprox.). Maior = mais suave, sem tranco.")]
+    public float smoothY = 0.35f;
+    [Tooltip("Antecipacao em segundos: a camera mira o chao que vai estar na borda direita daqui a esse " +
+             "tempo, pra comecar a descer antes da ladeira chegar (compensa o atraso da suavizacao).")]
+    public float leadY = 0.4f;
+    float velY; // usado pelo SmoothDamp
 
     [Header("Zoom")]
     [Tooltip("Liga o zoom/subida da camera pra caber o gato. Desligado = camera como antes (so segue o chao).")]
@@ -448,13 +452,15 @@ public class CatCamera : MonoBehaviour
         // gato em catScreenX da largura: a camera fica (0.5 - catScreenX) da largura a frente dele
         float halfWidth = cam.orthographicSize * cam.aspect;
         float tx = target.position.x + (1f - 2f * catScreenX) * halfWidth;
-        // antecipa a descida: mira o chao um trecho A FRENTE do gato. Na reta da o mesmo que
-        // embaixo dele; chegando numa descida a camera ja comeca a baixar, e volta ao normal
-        // quando o trecho a frente vira reta de novo. Limitado a maxDescentDrop abaixo do chao
-        // do gato, pra ele nunca subir demais na tela.
+        // REGRA (DESIGN): o jogador sempre ve a rua inteira na frente do gato. O terreno so desce,
+        // entao o ponto mais baixo da rua visivel e o da BORDA DIREITA da tela: a camera mira o
+        // chao ali, e a borda de baixo da rua fica no pe da tela nesse ponto (na reta = embaixo
+        // do gato, como antes). Chegando uma descida, a camera ja baixa; voltando a reta, volta.
         float catGround = CatTerrain.Height(target.position.x);
-        float ground = Mathf.Max(CatTerrain.Height(target.position.x + descentLookAhead / zoom),
-                                 catGround - maxDescentDrop / zoom);
+        // SUAVE: mira o chao que vai estar na borda direita daqui a leadY segundos, e anda ate la
+        // com SmoothDamp (acelera e freia, sem tranco). Antes descia na hora = tranco nas ladeiras.
+        float lead = (runner != null && runner.running ? runner.Speed : 0f) * leadY;
+        float ground = CatTerrain.Height(tx + halfWidth + lead);
 
         // 1) zoom pela velocidade (um pouco): mais rapido = ve mais da ladeira chegando
         float speed01 = runner != null && runner.running
@@ -478,16 +484,19 @@ public class CatCamera : MonoBehaviour
         }
         float size = cam.orthographicSize;
 
-        // segue o CHAO embaixo do gato (no pulo normal a camera nao sobe junto); a mira acima do
+        // segue o CHAO (no pulo normal a camera nao sobe junto); a mira acima do
         // chao cresce com o zoom pra o chao ficar no mesmo lugar da tela
         float ty = ground + height * (size / baseSize);
         // se o zoom chegou no maximo e o gato ainda nao cabe, sobe a camera (perde chao, nunca o gato)
         ty = Mathf.Max(ty, catTop - size);
+        // seguranca: o gato (no chao) nunca sai por cima. O gerador do terreno garante que a rua
+        // a frente cabe junto, entao isso normalmente nao age.
+        ty = Mathf.Max(ty, catGround + catTopRoom - size);
 
-        if (snapNext) { snapNext = false; transform.position = new Vector3(tx, ty, -20f); return; }
+        if (snapNext) { snapNext = false; velY = 0f; transform.position = new Vector3(tx, ty, -20f); return; }
         var p = transform.position;
-        // segue suave, mas nunca deixa o gato passar do topo da tela
-        float ny = Mathf.Max(Mathf.Lerp(p.y, ty, Time.deltaTime * followY), catTop - size);
+        float ny = Mathf.SmoothDamp(p.y, ty, ref velY, smoothY);
+        ny = Mathf.Max(ny, catTop - size);
         transform.position = new Vector3(
             tx, // horizontal travado: o gato fica sempre no mesmo lugar da tela, em qualquer velocidade
             ny,

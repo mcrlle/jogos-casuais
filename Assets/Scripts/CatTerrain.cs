@@ -13,16 +13,34 @@ public static class CatTerrain
     // tuning do terreno (teste)
     const int Seed = 7;
     // reformulacao 2026-12-03: mundo mais reto (ruas retas longas, descidas curtas e raras)
-    const float FlatMin = 80f, FlatMax = 200f;       // comprimento das retas (antes 30-120)
-    // chance de MAIS UMA DESCIDA depois de uma descida: comeca em DownChanceStart e, a cada
-    // descida seguida, cai um valor sorteado (StepMin..StepMax), nunca abaixo de DownChanceMin.
-    // Depois de uma reta volta pro comeco.
-    const float AfterFlatDownChance = 0.40f; // era 0.35 // chance de descida depois de uma reta (antes sempre vinha)
-    const float DownChanceStart = 0.3f, DownChanceStepMin = 0.05f, DownChanceStepMax = 0.15f, DownChanceMin = 0.10f; // antes comecava em 0.5
+    const float FlatMin = 100f, FlatMax = 200f;      // comprimento das retas (antes 60-180, 80-200, 30-120)
+    // CHANCE CRESCENTE (2026-12-04): depois de cada reta sorteia descida. A chance comeca em
+    // DownChanceStart e sobe DownChanceStep a cada reta sem descida (0, 15, 30, 45... 100%);
+    // veio descida, volta pro comeco. Loteria, mas sem buracos enormes nem descida colada.
+    // Simulado (retas 100-200, Slope Gain 36): ~20 s entre descidas (media e mediana),
+    // 80% entre ~10 e ~32 s, maior visto 44 s. (Antes: chance fixa 40%, media 12.7 s, maior 94 s.)
+    const float DownChanceStart = 0f, DownChanceStep = 0.15f;
     const float DownMin = 30f, DownMax = 70f;        // comprimento de cada descida (antes 40-100)
     const float FirstFlat = 60f;                     // reta do comeco: espaco pro gato patinar ate o cruzeiro
-    const float SlopeMin = 0.1763f, SlopeMax = 0.8391f; // inclinacao da descida (10 a 40 graus, visual)
+    const float SlopeMin = 0.1763f, SlopeMax = 0.4663f; // inclinacao da descida (10 a 25 graus; era ate 40, as ingremes viravam degrau)
     const float Blend = 8f;                          // comprimento da curva de transicao
+
+    // ===== TESTE do Olavo (2026-12-04): desligar depois (TestMode = false) =====
+    // So descidas de 10-25 graus, uma a cada ~5 s (reta calculada pra velocidade ~30),
+    // e o grau de cada descida aparece escrito na tela (CatRunner.OnGUI).
+    public const bool TestMode = false;
+    const float TestSlopeMin = 0.1763f, TestSlopeMax = 0.4663f; // 10 a 25 graus (antes testados 20-25, 10-15 e 10-20)
+    const float TestFlat = 125f;                                // ~5 s de ciclo a ~30 de velocidade
+    /// Descidas geradas (TESTE): x do comeco, x do fim, grau.
+    public static readonly List<Vector3> Descents = new List<Vector3>();
+
+    // REGRA (DESIGN): o jogador sempre ve a rua inteira na frente do gato. Pra caber na tela,
+    // nenhum trecho de ViewAhead unidades pode cair mais que MaxDropInView.
+    // ViewAhead = rua visivel a frente do gato (gato a 15%, zoom 1.1, celular ate 21:9 ~ 40).
+    // MaxDropInView = altura da tela (20) - rua embaixo (1) - espaco do gato (4.5) - folga.
+    // Descida ingreme sai CURTA; descida longa sai SUAVE. Se nao cabe nem a mais suave, vira reta.
+    const float ViewAhead = 42f, MaxDropInView = 11.5f; // simulado: pior queda numa tela ~13.7 (cabe ate 14.5)
+    const float DownMinShort = 10f;                  // descida ingreme pode encurtar ate isso
 
     // tabelas: altura, inclinacao e distancia percorrida AO LONGO da ladeira (pra textura)
     static List<float> hTab, sTab, aTab;
@@ -60,15 +78,27 @@ public static class CatTerrain
         while (x >= segEnd)
         {
             prevSlope = segSlope;
-            // depois de reta: descida so com AfterFlatDownChance (senao emenda outra reta = rua mais longa);
-            // depois de descida, sorteia mais descida com downChance
-            bool flat = lastWasFlat ? rng.NextDouble() >= AfterFlatDownChance
-                                    : rng.NextDouble() >= downChance;
-            if (flat) downChance = DownChanceStart;
-            else if (!lastWasFlat) downChance = Mathf.Max(DownChanceMin, downChance - Rand(DownChanceStepMin, DownChanceStepMax));
+            // depois de reta: sorteia descida com downChance (crescente, ver DownChance*).
+            // SEM DESCIDAS EMENDADAS (pedido do Olavo, 2026-12-04): depois de descida, sempre reta.
+            bool flat = true;
+            if (lastWasFlat)
+            {
+                flat = rng.NextDouble() >= downChance;
+                downChance = flat ? Mathf.Min(1f, downChance + DownChanceStep) : DownChanceStart;
+            }
+            if (TestMode) flat = !lastWasFlat; // TESTE: reta, descida, reta, descida...
             segStart = segEnd;
-            segEnd = segStart + (flat ? Rand(FlatMin, FlatMax) : Rand(DownMin, DownMax));
-            segSlope = flat ? 0f : -Rand(SlopeMin, SlopeMax);
+            float len = flat ? Rand(FlatMin, FlatMax) : Rand(DownMin, DownMax);
+            float steep = flat ? 0f : Rand(SlopeMin, SlopeMax);
+            if (TestMode) { steep = flat ? 0f : Rand(TestSlopeMin, TestSlopeMax); if (flat) len = TestFlat; }
+            if (!flat)
+            {
+                FitInView(ref len, ref steep);
+                if (steep <= 0f) { flat = true; len = Rand(FlatMin, FlatMax); }
+            }
+            segEnd = segStart + len;
+            segSlope = -steep;
+            if (!flat) Descents.Add(new Vector3(segStart, segEnd, Mathf.Atan(steep) * Mathf.Rad2Deg));
             lastWasFlat = flat;
         }
         float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((x - segStart) / Blend));
@@ -78,6 +108,22 @@ public static class CatTerrain
         sTab.Add(s);
         hTab.Add(hTab[i - 1] + dh);
         aTab.Add(aTab[i - 1] + Mathf.Sqrt(Res * Res + dh * dh));
+    }
+
+    /// Ajusta a descida nova pra caber na tela: soma o que ja caiu nos ultimos ViewAhead (descidas
+    /// emendadas contam junto) com o que a nova cai dentro de ViewAhead. Passou de MaxDropInView:
+    /// encurta; curta demais, suaviza; suave demais (abaixo de SlopeMin), s = 0 (vira reta).
+    /// (Conta conservadora: qualquer janela que pegue o fim da anterior + o comeco desta cabe.)
+    static void FitInView(ref float len, ref float s)
+    {
+        int n = hTab.Count - 1;
+        float prevDrop = n <= 0 ? 0f : hTab[Mathf.Max(0, n - Mathf.RoundToInt(ViewAhead / Res))] - hTab[n];
+        float room = Mathf.Max(0f, MaxDropInView - prevDrop);
+        // + Blend/2: a curva de transicao faz a descida continuar caindo ~meio Blend depois do fim
+        if (s * (Mathf.Min(len, ViewAhead) + Blend * 0.5f) <= room) return;
+        len = room / s - Blend * 0.5f;
+        if (len < DownMinShort) { len = DownMinShort; s = room / (DownMinShort + Blend * 0.5f); }
+        if (s < SlopeMin) s = 0f;
     }
 
     // Ensure ANTES de pegar a tabela: na primeira consulta ela ainda e null
