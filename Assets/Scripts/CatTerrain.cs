@@ -12,12 +12,15 @@ public static class CatTerrain
 
     // tuning do terreno (teste)
     const int Seed = 7;
-    const float FlatMin = 30f, FlatMax = 120f;       // comprimento das retas (antes 15-40)
-    // chance de MAIS UMA DESCIDA depois de uma descida: comeca em DownChanceStart (50/50) e, a cada
+    // reformulacao 2026-12-03: mundo mais reto (ruas retas longas, descidas curtas e raras)
+    const float FlatMin = 80f, FlatMax = 200f;       // comprimento das retas (antes 30-120)
+    // chance de MAIS UMA DESCIDA depois de uma descida: comeca em DownChanceStart e, a cada
     // descida seguida, cai um valor sorteado (StepMin..StepMax), nunca abaixo de DownChanceMin.
-    // Depois de uma reta volta pro comeco. Depois de reta sempre vem descida.
-    const float DownChanceStart = 0.5f, DownChanceStepMin = 0.05f, DownChanceStepMax = 0.15f, DownChanceMin = 0.10f;
-    const float DownMin = 40f, DownMax = 100f;       // comprimento de cada descida (antes 25-70)
+    // Depois de uma reta volta pro comeco.
+    const float AfterFlatDownChance = 0.40f; // era 0.35 // chance de descida depois de uma reta (antes sempre vinha)
+    const float DownChanceStart = 0.3f, DownChanceStepMin = 0.05f, DownChanceStepMax = 0.15f, DownChanceMin = 0.10f; // antes comecava em 0.5
+    const float DownMin = 30f, DownMax = 70f;        // comprimento de cada descida (antes 40-100)
+    const float FirstFlat = 60f;                     // reta do comeco: espaco pro gato patinar ate o cruzeiro
     const float SlopeMin = 0.1763f, SlopeMax = 0.8391f; // inclinacao da descida (10 a 40 graus, visual)
     const float Blend = 8f;                          // comprimento da curva de transicao
 
@@ -42,7 +45,7 @@ public static class CatTerrain
             aTab = new List<float>(1 << 16);
             rng = new System.Random(Seed);
             // comeca com uma reta; depois o sorteio decide (ver DownChance*)
-            segStart = Start; segEnd = 30f; prevSlope = 0f; segSlope = 0f; lastWasFlat = true;
+            segStart = Start; segEnd = FirstFlat; prevSlope = 0f; segSlope = 0f; lastWasFlat = true;
             downChance = DownChanceStart;
         }
         int need = Mathf.Max(2, Mathf.CeilToInt((x - Start) / Res) + 2);
@@ -57,8 +60,10 @@ public static class CatTerrain
         while (x >= segEnd)
         {
             prevSlope = segSlope;
-            // depois de reta sempre vem descida; depois de descida, sorteia mais descida com downChance
-            bool flat = !lastWasFlat && rng.NextDouble() >= downChance;
+            // depois de reta: descida so com AfterFlatDownChance (senao emenda outra reta = rua mais longa);
+            // depois de descida, sorteia mais descida com downChance
+            bool flat = lastWasFlat ? rng.NextDouble() >= AfterFlatDownChance
+                                    : rng.NextDouble() >= downChance;
             if (flat) downChance = DownChanceStart;
             else if (!lastWasFlat) downChance = Mathf.Max(DownChanceMin, downChance - Rand(DownChanceStepMin, DownChanceStepMax));
             segStart = segEnd;

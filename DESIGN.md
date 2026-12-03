@@ -59,8 +59,10 @@ existe desde o primeiro protótipo.
 
 **Como o terreno é feito (decidido):**
 - **Malha gerada por código** (não Sprite Shape).
-- **Calçada na frente:** é onde o gato anda e vai da superfície até embaixo da tela.
-  **Rua atrás**, seguindo a mesma ladeira. Sem "corte de terra" embaixo.
+- **Só rua (2026-12-03):** o gato anda **no asfalto**, na pista da frente (abaixo da linha
+  tracejada). A rua é a mesma faixa de antes (3,5 de altura), e a **borda de baixo dela fica
+  colada no pé da tela**, embaixo do gato. Sem calçada nem meio-fio (antes: calçada na
+  frente, onde o gato andava, e rua atrás).
 - A arte do chão são **texturas tileable** (um pedaço que emenda nele mesmo),
   repetidas ao longo da ladeira pela distância percorrida, sem esticar.
 - Detalhes (bueiro, rachadura etc.) e objetos (casas, postes) são peças avulsas
@@ -74,32 +76,40 @@ Inspector durante o Play, mas lá a mudança some quando o Play termina.
 ### Terreno (`CatTerrain.cs`)
 - **Infinito**, gerado por sorteio com semente fixa (o mapa é igual em toda partida).
 - Só **reta** e **descida**, nunca subida.
-- **Depois de uma reta, sempre vem uma descida.**
+- **Depois de uma reta**, só **40%** de chance de descida (testado 35%); senão emenda outra reta (rua mais
+  longa). Antes sempre vinha descida.
+- **Mundo mais reto (reformulação de 2026-12-03, discussão do grupo):** ruas retas longas,
+  descidas mais curtas e raras.
 - **Depois de uma descida**, sorteia se vem outra descida ou uma reta:
-  - a chance de mais uma descida começa em **50%**;
+  - a chance de mais uma descida começa em **30%** (era 50%);
   - a cada descida seguida, cai um valor **sorteado entre 5 e 15 pontos**;
   - nunca fica abaixo de **10%**;
-  - depois de uma reta, volta para 50%.
+  - depois de uma reta, volta para 30%.
 - Descidas seguidas emendam numa descida só, que muda de inclinação no meio (curva suave
   de 8 unidades entre trechos).
-- **Comprimento:** retas de **30 a 120**, cada descida de **40 a 100**.
+- **Comprimento:** retas de **80 a 200** (era 30–120), cada descida de **30 a 70** (era 40–100).
+  A primeira reta tem 60, para o gato patinar até o cruzeiro.
 - **Inclinação das descidas:** de **10° a 40°** (sorteio contínuo pela inclinação, por isso as
   íngremes saem um pouco mais: ~28% entre 10–20°, ~32% entre 20–30°, ~40% entre 30–40°).
 
 ### Velocidade (`CatRunner.cs`)
-- **Base: 15.** O gato começa nela e nunca fica abaixo. Sem arrancada (testada e removida).
+- **Reformulação (2026-12-03):** o gato tem **aceleração própria de patins**. Velocidade =
+  patinada + extra da descida + boost.
+- **Patinada / cruzeiro: 25** (era "base 15"). No chão, o gato empurra com as pernas até o
+  cruzeiro: forte parado (30/s), mais suave perto dos 25 (mínimo 6/s). Começa a corrida do
+  **0** e chega a 25 em ~2 s. No ar não empurra.
 - **Teto: 50.**
 - **Descida:** soma velocidade a cada segundo = `ganho (12) × inclinação`.
   - A ladeira é **mais íngreme na tela do que acelera**: até 10° acelera pelo ângulo real;
     acima disso cada grau vale 0,567. Uma descida de 40° acelera como uma de 27°.
   - Descendo, **o gato não perde nada**: qualquer descida, até a suave, aumenta a velocidade.
-- **Fora da descida (reta):** perde **40% do extra por segundo**, voltando à base aos poucos.
+- **Fora da descida (reta):** perde **20% do extra por segundo** (era 40%), voltando ao
+  cruzeiro devagar ("levemente diminuir"). Nunca cai abaixo do cruzeiro.
 - **No ar:** a velocidade segue a ladeira que está **embaixo do gato**, como se ele ainda
   estivesse no chão. Pular nunca custa velocidade.
-- **Boost:** aterrissar com rotação completa soma **+6**, que fica cheio 0,8 s e cai até zero
-  em 1 s.
-- Simulação (sem pulos nem boost): o gato passa ~45–50% do tempo acima de 34, às vezes no
-  teto, e quase nunca perto da base. É de propósito: **o jogo é sobre velocidade**.
+- **Boost:** aterrissar com rotação completa soma **+6**, que fica cheio **1 s** e cai **2 por
+  segundo** (zera em 3 s; total 4 s). Antes: 0,8 s cheio e 6 por segundo.
+- A simulação antiga (base 15, mapa de descidas) não vale mais para o modelo novo.
 
 ### Pulo e giro (`CatRunner.cs`)
 - **Tocou, pulou:** impulso sempre igual (13,2; era 12), gravidade 24. Na reta: ~1,1 s no
@@ -136,8 +146,16 @@ Inspector durante o Play, mas lá a mudança some quando o Play termina.
   de lugar** (antes dava um tranco na câmera).
 
 ### Câmera (`CatBootstrap.cs` → `CatCamera`)
-- Horizontal travada no gato (ele fica sempre no mesmo lugar da tela).
-- Vertical segue **o chão embaixo do gato**, não o gato: no pulo, a câmera não sobe junto.
+- Horizontal travada no gato: ele fica sempre a **15% da largura** da tela, a partir
+  da esquerda (em qualquer formato de celular; `Cat Screen X`). Antes: ~17%, 20%, 25% e ~30%.
+- Vertical segue **o chão**, não o gato: no pulo, a câmera não sobe junto.
+  - **Antecipa a descida (2026-12-03):** mira o chão **12 unidades à frente** do gato (~meio da
+    tela). Chegando numa descida, a câmera já começa a baixar; volta ao normal quando o trecho
+    à frente vira reta. Baixa no máximo **10** abaixo do chão do gato (`Descent Look Ahead`,
+    `Max Descent Drop`).
+- **Zoom no gato:** campo `Zoom` na CatCamera, mexível no Play (1 = tela de 22 de altura).
+  Em **1,1** (escolhido no teste). A rua continua colada no pé da tela, as nuvens e a antecipação da
+  descida escalam junto. x2 foi testado e revertido (perto demais).
 - **Zoom dinâmico** (afastar quando o gato fosse sair da tela) foi testado e **desligado**:
   não ajudou. Fica no código, desligado (`Dynamic Zoom`).
 - **PROVISÓRIO — teto invisível no topo da tela:** acompanha a câmera; o gato bate nele e
@@ -147,7 +165,8 @@ Inspector durante o Play, mas lá a mudança some quando o Play termina.
     afastamento no pulo (`Jump Gap Max` = 10) sozinho também não bastou.
 
 ### Animação do gato (`CatSkin.cs`, placeholder)
-- **No chão:** passada, 8 quadros em loop a 10 fps.
+- **No chão:** **passada** (8 quadros a 10 fps) na reta; **deslize** (quadro 3 da folha de
+  glide, `gato glide.png`) **só na descida**.
 - **No ar:**
   - toque rápido (apertou e soltou) → **esticado**;
   - segurando → **encolhido** depois de 0,1 s (antes disso fica esticado, porque no
@@ -155,9 +174,6 @@ Inspector durante o Play, mas lá a mudança some quando o Play termina.
   - soltou → esticado; apertou de novo e o giro começou → encolhido.
 - Quadros de **agachado** (saída do pulo) e **aterrissando** existem, mas estão
   **desligados** (`Crouch Time` e `Land Time` = 0).
-- **Deslize (glide):** sprite pronto (usar só o quadro 3, o mais baixo). Ainda não integrado.
-  A ideia é trocar entre passada e deslize pela velocidade, com folga entre entrar e sair
-  para não ficar piscando. Limites a definir.
 
 ### Interface
 - Menu com PLAY / SHOP / OPTIONS (SHOP e OPTIONS ainda não fazem nada); game over com
@@ -170,7 +186,18 @@ Inspector durante o Play, mas lá a mudança some quando o Play termina.
 - `Show Debug` no `CatRunner` mostra velocidade detalhada, inclinação, erro e limite do
   último pouso.
 
-## TODO — próxima sessão (2026-12-02)
+## TODO — próxima sessão (2026-12-04)
+1. **Testar no celular a posição do gato a 15% da largura** (polegar esquerdo tapando o
+   gato? notch dos dois lados?). Pela conta de reação está ok (ver Câmera).
+2. **Câmera que mostra a ladeira inteira / tudo que vem pela frente.** Ver a descida toda
+   rolando, não só o começo dela.
+3. **Teto do pulo bonito:** com a câmera mostrando a ladeira inteira, o gato pulando na
+   ladeira bateria no teto da tela. Bater no limite fica feio: colocar um **cap suave logo
+   antes do teto** (o pulo desacelera e "encosta" antes, em vez de bater e parar seco).
+4. **Transição da ladeira pra reta durante o pulo:** trabalhar como o pulo se comporta
+   quando a descida acaba no meio do ar.
+
+## TODO — sessão de 2026-12-02 (ainda em aberto)
 1. **Rever o pulo e o sentido dele:** como o pulo se comporta com a velocidade (na reta fica
    longo e achatado em alta velocidade; na descida varia com velocidade e inclinação). O que
    o pulo deve comunicar e como deve sentir.
@@ -187,7 +214,7 @@ Inspector durante o Play, mas lá a mudança some quando o Play termina.
 - **TBD — Pontos e combo:** estão no núcleo, mas ainda não implementados. Precisam ser bem
   mais limpos que a primeira proposta.
 - **TBD — Mortal na reta:** ainda fácil demais? Depende do teste com 405°/s.
-- **TBD — Troca passada ↔ deslize:** em que velocidade.
+- **Troca passada ↔ deslize:** reta = passada, descida = deslize. Em teste.
 
 Enquanto estiverem em aberto, o código deve permitir trocar entre as opções sem
 reescrever o controller.

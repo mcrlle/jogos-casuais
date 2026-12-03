@@ -13,7 +13,7 @@ public class GameMenu : MonoBehaviour
 {
     CatRunner runner;
     GameObject mainPanel, soonPanel, overPanel;
-    Text soonTitle, overScore;
+    Text soonTitle, overScore, overFlat;
     Font font;
     Sprite rounded;
 
@@ -40,7 +40,15 @@ public class GameMenu : MonoBehaviour
     void ShowMain()  { mainPanel.SetActive(true);  soonPanel.SetActive(false); overPanel.SetActive(false); }
     void HideAll()   { mainPanel.SetActive(false); soonPanel.SetActive(false); overPanel.SetActive(false); }
     void ShowSoon(string title) { soonTitle.text = title; mainPanel.SetActive(false); soonPanel.SetActive(true); }
-    void ShowGameOver() { overScore.text = $"SCORE {runner.Score}"; overPanel.SetActive(true); }
+    void ShowGameOver()
+    {
+        overScore.text = $"SCORE {runner.Score}";
+        // TESTE do Olavo: media de tempo de reta antes de cada descida
+        overFlat.text = runner.FlatCount > 0
+            ? $"reta media {runner.AvgFlatTime:0.0}s  ({runner.FlatCount} descidas)"
+            : "reta media -  (nenhuma descida)";
+        overPanel.SetActive(true);
+    }
 
     void OnPlay()      { HideAll(); runner.StartRun(); }
     void OnPlayAgain() { HideAll(); runner.ResetToStart(); runner.StartRun(); }
@@ -87,6 +95,7 @@ public class GameMenu : MonoBehaviour
         overPanel = Panel(root, "GameOver", true);
         Label(overPanel.transform, "YOU FELL!", 120, new Vector2(0f, 280f), new Vector2(1400f, 160f));
         overScore = Label(overPanel.transform, "SCORE 0", 64, new Vector2(0f, 160f), new Vector2(1000f, 90f));
+        overFlat = Label(overPanel.transform, "", 36, new Vector2(0f, -200f), new Vector2(1200f, 60f)); // TESTE
         Button(overPanel.transform, "PLAY AGAIN", new Vector2(0f, 40f), OnPlayAgain);
         Button(overPanel.transform, "MENU", new Vector2(0f, -90f), OnMenu);
     }

@@ -1,0 +1,1469 @@
+fileFormatVersion: 2
+guid: c14a3ce7e846cac4dae9e7fe4c429adb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5743231010390665602
+    second: gato glide_0
+  - first:
+      213: -1667988625722747708
+    second: gato glide_1
+  - first:
+      213: 7079681098524632099
+    second: gato glide_2
+  - first:
+      213: 1254917326476307861
+    second: gato glide_3
+  - first:
+      213: -206302387271284171
+    second: gato glide_4
+  - first:
+      213: 269682363209583775
+    second: gato glide_5
+  - first:
+      213: 8379026100991793127
+    second: gato glide_6
+  - first:
+      213: -184661019057882532
+    second: gato glide_7
+  - first:
+      213: 4333894155927960664
+    second: gato glide_8
+  - first:
+      213: -6238305025481941246
+    second: gato glide_9
+  - first:
+      213: -9107502428990715490
+    second: gato glide_10
+  - first:
+      213: -8207774653675731434
+    second: gato glide_11
+  - first:
+      213: 5783586186881663381
+    second: gato glide_12
+  - first:
+      213: 3835279302354904984
+    second: gato glide_13
+  - first:
+      213: -3946559803618781080
+    second: gato glide_14
+  - first:
+      213: -4504320300588792015
+    second: gato glide_15
+  - first:
+      213: 6174819391724580718
+    second: gato glide_16
+  - first:
+      213: 8529034861480941079
+    second: gato glide_17
+  - first:
+      213: -3502947220715394589
+    second: gato glide_18
+  - first:
+      213: -3778825098889994630
+    second: gato glide_19
+  - first:
+      213: -3962851158469354165
+    second: gato glide_20
+  - first:
+      213: 7852103246400239882
+    second: gato glide_21
+  - first:
+      213: 1801824162335587020
+    second: gato glide_22
+  - first:
+      213: 3215639148324597283
+    second: gato glide_23
+  - first:
+      213: 6873449669711955243
+    second: gato glide_24
+  - first:
+      213: 4262452829546224245
+    second: gato glide_25
+  - first:
+      213: -2288016104918457690
+    second: gato glide_26
+  - first:
+      213: 1087239196649996574
+    second: gato glide_27
+  - first:
+      213: -8509179411436747806
+    second: gato glide_28
+  - first:
+      213: -5202265118442049178
+    second: gato glide_29
+  - first:
+      213: 6947508156721672072
+    second: gato glide_30
+  - first:
+      213: 4365322439922266437
+    second: gato glide_31
+  - first:
+      213: 8286965307206221302
+    second: gato glide_32
+  - first:
+      213: 6512359597737932192
+    second: gato glide_33
+  - first:
+      213: 2563113141141202732
+    second: gato glide_34
+  - first:
+      213: 2426264363122770952
+    second: gato glide_35
+  - first:
+      213: 6145794902072768015
+    second: gato glide_36
+  - first:
+      213: -3160472438831064999
+    second: gato glide_37
+  - first:
+      213: 1075358749679275146
+    second: gato glide_38
+  - first:
+      213: 3700648923114443283
+    second: gato glide_39
+  - first:
+      213: -4751531390047581473
+    second: gato glide_40
+  - first:
+      213: -3118736140271698720
+    second: gato glide_41
+  - first:
+      213: -7588326082054773341
+    second: gato glide_42
+  - first:
+      213: 8128908027690003390
+    second: gato glide_43
+  - first:
+      213: -9106932866604241507
+    second: gato glide_44
+  - first:
+      213: 6323309233471944708
+    second: gato glide_45
+  - first:
+      213: 6896809820320200432
+    second: gato glide_46
+  - first:
+      213: -604017622229757564
+    second: gato glide_47
+  - first:
+      213: -5301265033897970817
+    second: gato glide_48
+  - first:
+      213: 8465042543770061000
+    second: gato glide_49
+  - first:
+      213: -3310740038514020394
+    second: gato glide_50
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: gato glide_0
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 616
+        width: 106
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7618a233d1fb40b0800000000000000
+      internalID: -5743231010390665602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_1
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 49
+        width: 548
+        height: 643
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c4576aae2d1ad8e0800000000000000
+      internalID: -1667988625722747708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_2
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 675
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 324ab980374104260800000000000000
+      internalID: 7079681098524632099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_3
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 630
+        width: 52
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59d6a1bd8ac5a6110800000000000000
+      internalID: 1254917326476307861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_4
+      rect:
+        serializedVersion: 2
+        x: 1641
+        y: 27
+        width: 517
+        height: 678
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53a41626211132df0800000000000000
+      internalID: -206302387271284171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_5
+      rect:
+        serializedVersion: 2
+        x: 2081
+        y: 689
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9c8b453eaa1eb300800000000000000
+      internalID: 269682363209583775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_6
+      rect:
+        serializedVersion: 2
+        x: 2083
+        y: 681
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e7975948d7484470800000000000000
+      internalID: 8379026100991793127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_7
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 618
+        width: 57
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5a713318c3ff6df0800000000000000
+      internalID: -184661019057882532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_8
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 646
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85c3a3ad5c5152c30800000000000000
+      internalID: 4333894155927960664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_9
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 616
+        width: 82
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20f5d9b91a61d69a0800000000000000
+      internalID: -6238305025481941246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_10
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 626
+        width: 31
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9940016bc6ab9180800000000000000
+      internalID: -9107502428990715490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_11
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 626
+        width: 67
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 616043b6070281e80800000000000000
+      internalID: -8207774653675731434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_12
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 31
+        width: 556
+        height: 617
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59100f48efc634050800000000000000
+      internalID: 5783586186881663381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_13
+      rect:
+        serializedVersion: 2
+        x: 1237
+        y: 618
+        width: 99
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 897a54f8436a93530800000000000000
+      internalID: 3835279302354904984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_14
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 612
+        width: 80
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8689774b4c00b39c0800000000000000
+      internalID: -3946559803618781080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_15
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 638
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13703d03d807d71c0800000000000000
+      internalID: -4504320300588792015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_16
+      rect:
+        serializedVersion: 2
+        x: 2065
+        y: 626
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6fefeb658d51b550800000000000000
+      internalID: 6174819391724580718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_17
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 610
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7169e7b84083d5670800000000000000
+      internalID: 8529034861480941079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_18
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 624
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e9215aef08036fc0800000000000000
+      internalID: -3502947220715394589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_19
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 622
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7ed458f79aee8bc0800000000000000
+      internalID: -3778825098889994630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_20
+      rect:
+        serializedVersion: 2
+        x: 1343
+        y: 620
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4d50b11edf1109c0800000000000000
+      internalID: -3962851158469354165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_21
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 626
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a09b065ec4648fc60800000000000000
+      internalID: 7852103246400239882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_22
+      rect:
+        serializedVersion: 2
+        x: 1704
+        y: 592
+        width: 19
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cca7ab7778d510910800000000000000
+      internalID: 1801824162335587020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 15
+        width: 545
+        height: 604
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32e2ab9a4ce30ac20800000000000000
+      internalID: 3215639148324597283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_24
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 618
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2505b8be06636f50800000000000000
+      internalID: 6873449669711955243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_25
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 612
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57a16f8d346472b30800000000000000
+      internalID: 4262452829546224245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_26
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 584
+        width: 29
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a266f999755f30e0800000000000000
+      internalID: -2288016104918457690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_27
+      rect:
+        serializedVersion: 2
+        x: 1571
+        y: 597
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e114436f946a61f00800000000000000
+      internalID: 1087239196649996574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_28
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 594
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e3ce3ba86259e980800000000000000
+      internalID: -8509179411436747806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_29
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 596
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6613bd30077ddc7b0800000000000000
+      internalID: -5202265118442049178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_30
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 590
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88f268bebd18a6060800000000000000
+      internalID: 6947508156721672072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_31
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 578
+        width: 25
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 541bb9171adb49c30800000000000000
+      internalID: 4365322439922266437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_32
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 598
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fd330a6a07310370800000000000000
+      internalID: 8286965307206221302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_33
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 600
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a576c8dc8c806a50800000000000000
+      internalID: 6512359597737932192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_34
+      rect:
+        serializedVersion: 2
+        x: 1593
+        y: 596
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c276bd862d1029320800000000000000
+      internalID: 2563113141141202732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_35
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 580
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8044f175592dba120800000000000000
+      internalID: 2426264363122770952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_36
+      rect:
+        serializedVersion: 2
+        x: 1591
+        y: 584
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f063470d6ef3a4550800000000000000
+      internalID: 6145794902072768015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_37
+      rect:
+        serializedVersion: 2
+        x: 1599
+        y: 585
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 958df01df0fb324d0800000000000000
+      internalID: -3160472438831064999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_38
+      rect:
+        serializedVersion: 2
+        x: 1629
+        y: 582
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8ccdb8d5117cee00800000000000000
+      internalID: 1075358749679275146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_39
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 552
+        width: 37
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3121ba4b6985b5330800000000000000
+      internalID: 3700648923114443283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_40
+      rect:
+        serializedVersion: 2
+        x: 1615
+        y: 516
+        width: 31
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fda881d106b2f0eb0800000000000000
+      internalID: -4751531390047581473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_41
+      rect:
+        serializedVersion: 2
+        x: 1639
+        y: 554
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ecbee2110608b4d0800000000000000
+      internalID: -3118736140271698720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_42
+      rect:
+        serializedVersion: 2
+        x: 1649
+        y: 520
+        width: 35
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a52b4f02a9d0b690800000000000000
+      internalID: -7588326082054773341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_43
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 502
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebba84a48ceafc070800000000000000
+      internalID: 8128908027690003390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_44
+      rect:
+        serializedVersion: 2
+        x: 1094
+        y: 510
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9d69b4feccad9180800000000000000
+      internalID: -9106932866604241507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_45
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 471
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 408fa0ade38e0c750800000000000000
+      internalID: 6323309233471944708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_46
+      rect:
+        serializedVersion: 2
+        x: 1609
+        y: 118
+        width: 23
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f67c9f9df366bf50800000000000000
+      internalID: 6896809820320200432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_47
+      rect:
+        serializedVersion: 2
+        x: 1630
+        y: 118
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4815bec3c291e97f0800000000000000
+      internalID: -604017622229757564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_48
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 76
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f73ff4af98f1e66b0800000000000000
+      internalID: -5301265033897970817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_49
+      rect:
+        serializedVersion: 2
+        x: 1094
+        y: 65
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c8cbf5085fd97570800000000000000
+      internalID: 8465042543770061000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato glide_50
+      rect:
+        serializedVersion: 2
+        x: 1102
+        y: 65
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6df65bcd973ed02d0800000000000000
+      internalID: -3310740038514020394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      gato glide_0: -5743231010390665602
+      gato glide_1: -1667988625722747708
+      gato glide_10: -9107502428990715490
+      gato glide_11: -8207774653675731434
+      gato glide_12: 5783586186881663381
+      gato glide_13: 3835279302354904984
+      gato glide_14: -3946559803618781080
+      gato glide_15: -4504320300588792015
+      gato glide_16: 6174819391724580718
+      gato glide_17: 8529034861480941079
+      gato glide_18: -3502947220715394589
+      gato glide_19: -3778825098889994630
+      gato glide_2: 7079681098524632099
+      gato glide_20: -3962851158469354165
+      gato glide_21: 7852103246400239882
+      gato glide_22: 1801824162335587020
+      gato glide_23: 3215639148324597283
+      gato glide_24: 6873449669711955243
+      gato glide_25: 4262452829546224245
+      gato glide_26: -2288016104918457690
+      gato glide_27: 1087239196649996574
+      gato glide_28: -8509179411436747806
+      gato glide_29: -5202265118442049178
+      gato glide_3: 1254917326476307861
+      gato glide_30: 6947508156721672072
+      gato glide_31: 4365322439922266437
+      gato glide_32: 8286965307206221302
+      gato glide_33: 6512359597737932192
+      gato glide_34: 2563113141141202732
+      gato glide_35: 2426264363122770952
+      gato glide_36: 6145794902072768015
+      gato glide_37: -3160472438831064999
+      gato glide_38: 1075358749679275146
+      gato glide_39: 3700648923114443283
+      gato glide_4: -206302387271284171
+      gato glide_40: -4751531390047581473
+      gato glide_41: -3118736140271698720
+      gato glide_42: -7588326082054773341
+      gato glide_43: 8128908027690003390
+      gato glide_44: -9106932866604241507
+      gato glide_45: 6323309233471944708
+      gato glide_46: 6896809820320200432
+      gato glide_47: -604017622229757564
+      gato glide_48: -5301265033897970817
+      gato glide_49: 8465042543770061000
+      gato glide_5: 269682363209583775
+      gato glide_50: -3310740038514020394
+      gato glide_6: 8379026100991793127
+      gato glide_7: -184661019057882532
+      gato glide_8: 4333894155927960664
+      gato glide_9: -6238305025481941246
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

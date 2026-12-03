@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// Troca o desenho do gato conforme o estado (pedido do Olavo):
-/// - no chao: passada (8 frames em loop)
+/// - no chao: passada (8 frames em loop) quando empurrando; DESLIZE descendo ou acima do cruzeiro
 /// - tocou pra pular: AGACHADO por um instante (o pulo ja saiu, so o desenho)
 /// - no ar sem girar: ESTICADO
 /// - no ar girando (segurando): ENCOLHIDO
@@ -20,6 +20,7 @@ public class CatSkin : MonoBehaviour
     public Sprite stretch;  // esticado (no ar sem girar)
     public Sprite tuck;     // encolhido (girando)
     public Sprite land;     // aterrissando
+    public Sprite glide;    // deslizando (descida / acima do cruzeiro)
     [Tooltip("Segundos no agachado logo depois de tocar.")]
     public float crouchTime = 0f;   // TESTE do Olavo: desligado (antes 0.08)
     [Tooltip("Segurando o botao por esse tempo depois do pulo = encolhe. Toque mais curto que isso fica so esticado.")]
@@ -61,6 +62,9 @@ public class CatSkin : MonoBehaviour
 
         groundT += Time.deltaTime;
         if (groundT < landTime && land != null) { sr.sprite = land; return; }
+
+        // deslize: descendo ou embalado acima do cruzeiro (nao precisa empurrar)
+        if (glide != null && runner.Gliding) { sr.sprite = glide; return; }
 
         if (stride == null || stride.Length == 0) { sr.sprite = idle; return; }
         t += Time.deltaTime * strideFps;

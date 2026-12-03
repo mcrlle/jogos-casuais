@@ -1,42 +1,26 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 /// Monta a cena inteira em runtime. Nao precisa arrastar nada no editor:
 /// abre qualquer cena e aperta Play.
 public static class CatBootstrap
 {
     // tamanho (em unidades do mundo) de UM pedaco da textura antes de ela se repetir
-    const float SidewalkTile = 2f;   // distancia entre as juntas das placas da calcada
-    const float StreetTile = 6f;     // um pedaco da rua = 3 faixas amarelas
-    const float StreetHeight = 3.5f; // altura da faixa da rua
-    const float SidewalkFar = 1.6f;  // quanto da calcada aparece ATRAS do gato, ate o meio-fio
-    const float CurbHeight = 0.3f;   // espessura do meio-fio
-
-    /// Textura de teste da calcada: concreto claro com uma junta escura na borda
-    /// (a divisa entre uma placa e outra). Repetida, vira uma fileira de placas.
-    static Texture2D Slabs(int px = 64)
-    {
-        var tex = new Texture2D(px, px, TextureFormat.RGBA32, false)
-        {
-            wrapMode = TextureWrapMode.Repeat,
-            filterMode = FilterMode.Bilinear,
-        };
-        var concrete = new Color(0.80f, 0.78f, 0.74f);
-        var joint = new Color(0.58f, 0.56f, 0.53f);
-        for (int y = 0; y < px; y++)
-        for (int x = 0; x < px; x++)
-            tex.SetPixel(x, y, x < 2 ? joint : concrete);
-        tex.Apply();
-        return tex;
-    }
+    // SO RUA (pedido do Olavo, 2026-12-03): sem calcada nem meio-fio; o gato anda no asfalto.
+    const float StreetTile = 6f;       // um pedaco da rua = 3 faixas amarelas
+    // a rua e a MESMA faixa de antes (3.5 de altura, linha tracejada no meio); o gato anda nela,
+    // na pista da frente (abaixo da linha). A borda de baixo da faixa fica colada no pe da tela.
+    const float StreetHeight = 3.5f;   // altura da faixa da rua
+    const float StreetBottom = -1f;    // borda de baixo da rua, em relacao ao chao do gato (patins)
 
     /// Textura de teste da rua: asfalto com 3 retangulos amarelos no meio (linha
-    /// tracejada). Emenda nela mesma, entao repetida vira uma faixa continua.
-    /// Na vertical cobre a rua inteira uma vez so (sem repetir).
+    /// tracejada). Emenda nela mesma na horizontal. Na vertical NAO repete: abaixo da
+    /// faixa continua so asfalto ate embaixo da tela.
     static Texture2D LaneLines(int w = 192, int h = 64)
     {
         var tex = new Texture2D(w, h, TextureFormat.RGBA32, false)
         {
-            wrapMode = TextureWrapMode.Repeat,
+            wrapModeU = TextureWrapMode.Repeat,
+            wrapModeV = TextureWrapMode.Clamp,
             filterMode = FilterMode.Bilinear,
         };
         var asphalt = new Color(0.25f, 0.26f, 0.30f);
@@ -130,6 +114,28 @@ public static class CatBootstrap
         return frames;
     }
 
+    // deslize (ChatGPT): 4 quadros lado a lado, celulas 543x724; usa SO o quadro 3 (o mais agachado).
+    // Pivo = centro das rodinhas (medido no PNG). PPU pela largura da cabeca (~290px aqui).
+    const string GlideSheetName = "gato glide";
+    const int GlideCellW = 543, GlideCellH = 724, GlideFrame = 2; // 0-based: quadro 3
+    static readonly Vector2 GlideFeet = new Vector2(0.508f, 0.116f);
+    const float GlidePixelsPerUnit = 205f;
+
+    static Sprite LoadGlideFrame()
+    {
+        var tex = Resources.Load<Texture2D>(GlideSheetName);
+        if (tex == null)
+        {
+            Debug.LogError($"[Cat] Nao achei '{GlideSheetName}.png' numa pasta Resources.");
+            return null;
+        }
+        // o Unity pode encolher a imagem no import (limite 2048): recorta proporcional ao tamanho real
+        float k = tex.width / (4f * GlideCellW);
+        float w = tex.width / 4f, h = tex.height;
+        var rect = new Rect(Mathf.Floor(GlideFrame * w), 0, Mathf.Floor(w), h);
+        return Sprite.Create(tex, rect, GlideFeet, GlidePixelsPerUnit * k);
+    }
+
     // ---------- CEU (arte em Assets/Parallax/Resources/) ----------
     static readonly Color SkyBlue = new Color(0.55f, 0.80f, 0.95f); // so aparece se faltar a imagem do ceu
     const string SkyName = "ceu";          // gradiente de fundo, cobre a tela toda
@@ -194,28 +200,16 @@ public static class CatBootstrap
         }
 
         // TESTE DE TEXTURA: faixas geradas por codigo, seguindo a ladeira (so desce ou reta).
-        // De tras pra frente: rua -> meio-fio -> calcada (onde o gato anda).
-        // O gato anda na linha Height(x), que fica DENTRO da calcada, abaixo do meio-fio.
-        // Quando a artista entregar as tiras de verdade, troca Slabs()/LaneLines() pelas dela.
+        // SO RUA: o gato anda no asfalto (linha Height(x)), na pista da frente. A borda de baixo
+        // da rua fica no pe da tela (a camera e ajustada pra isso, ver follow.height).
+        // Quando a artista entregar a tira de verdade, troca LaneLines() pela dela.
         // SEM FIM: as faixas sao feitas em pedacos; o TerrainStreamer cria os da frente
         // e apaga os que ficaram pra tras (ver classe la embaixo).
         var streamer = new GameObject("Terrain").AddComponent<TerrainStreamer>();
-        float streetBottom = SidewalkFar + CurbHeight;
 
-        // calcada: da beira do meio-fio ate bem embaixo da tela
         streamer.layers.Add(new TerrainStreamer.Layer {
-            name = "Sidewalk", top = SidewalkFar, bottom = -60f, tile = SidewalkTile,
-            z = 0f, order = -1, material = Mat(Color.white, Slabs()) });
-
-        // meio-fio: faixa fina entre a calcada e a rua
-        streamer.layers.Add(new TerrainStreamer.Layer {
-            name = "Curb", top = SidewalkFar + CurbHeight, bottom = SidewalkFar, tile = 1f,
-            z = 0.5f, order = -2, material = Mat(new Color(0.90f, 0.89f, 0.86f)) });
-
-        // rua: atras do meio-fio, segue a mesma ladeira
-        streamer.layers.Add(new TerrainStreamer.Layer {
-            name = "Street", top = streetBottom + StreetHeight, bottom = streetBottom, tile = StreetTile,
-            tileV = StreetHeight, vOrigin = streetBottom,
+            name = "Street", top = StreetBottom + StreetHeight, bottom = StreetBottom, tile = StreetTile,
+            tileV = StreetHeight, vOrigin = StreetBottom,
             z = 1f, order = -3, material = Mat(Color.white, LaneLines()) });
 
         // player: o gato e um objeto vazio (centro de giro do mortal) com o desenho como filho.
@@ -238,6 +232,7 @@ public static class CatBootstrap
         skin.stride = LoadStrideFrames();
         var jump = LoadJumpFrames();
         if (jump != null) { skin.crouch = jump[0]; skin.stretch = jump[1]; skin.tuck = jump[2]; skin.land = jump[3]; }
+        skin.glide = LoadGlideFrame();
 
         // camera
         var cam = Camera.main;
@@ -252,6 +247,8 @@ public static class CatBootstrap
         cam.clearFlags = CameraClearFlags.SolidColor;
         var follow = cam.gameObject.AddComponent<CatCamera>();
         follow.target = player.transform;
+        // o pe da tela cai exatamente na borda de baixo da rua, embaixo do gato (em qualquer zoom)
+        follow.streetBottom = StreetBottom;
         streamer.target = player.transform;
         streamer.Refresh(); // ja nasce com a rua pronta no primeiro frame
 
@@ -285,7 +282,6 @@ public class TerrainStreamer : MonoBehaviour
     [Tooltip("Quanto de rua fica pronta NA FRENTE do gato (tem que passar da borda direita da tela).")]
     public float ahead = 100f;
     const float Step = 0.3f; // distancia entre os vertices (menor = curva mais lisa)
-
     readonly System.Collections.Generic.Dictionary<int, GameObject> live =
         new System.Collections.Generic.Dictionary<int, GameObject>();
     readonly System.Collections.Generic.List<int> drop = new System.Collections.Generic.List<int>();
@@ -316,8 +312,7 @@ public class TerrainStreamer : MonoBehaviour
 
     GameObject Build(int k)
     {
-        float from = k * chunk, to = from + chunk;
-        var root = new GameObject("Chunk " + k);
+        float from = k * chunk, to = from + chunk;        var root = new GameObject("Chunk " + k);
         root.transform.SetParent(transform, false);
         foreach (var l in layers)
         {
@@ -362,11 +357,15 @@ public class ParallaxLayer : MonoBehaviour
     public float drift = 0.4f;
 
     Transform cam;
-    float width, wind;
+    Camera camComp;
+    float width, wind, baseY;
+    const float RefSize = 11f; // tamanho de tela em que a camada foi ajustada
 
     public void Init(Transform camera, Sprite sprite, int order)
     {
         cam = camera;
+        camComp = camera.GetComponent<Camera>();
+        baseY = transform.localPosition.y;
         width = sprite.bounds.size.x;
         for (int i = -1; i <= 1; i++)
         {
@@ -384,20 +383,32 @@ public class ParallaxLayer : MonoBehaviour
         if (cam == null || width <= 0f) return;
         wind += drift * Time.deltaTime;
         float offset = cam.position.x * follow + wind;
-        var p = transform.localPosition;
-        p.x = -Mathf.Repeat(offset, width);
-        transform.localPosition = p;
+        // zoom: escala junto com a tela, pra ficar no mesmo lugar e tamanho NA TELA
+        float k = camComp != null ? camComp.orthographicSize / RefSize : 1f;
+        transform.localScale = new Vector3(k, k, 1f);
+        transform.localPosition = new Vector3(-Mathf.Repeat(offset, width) * k, baseY * k, transform.localPosition.z);
     }
 }
 
 public class CatCamera : MonoBehaviour
 {
     public Transform target;
-    [Tooltip("Quanto a camera olha a frente do gato. Maior = gato mais pra esquerda da tela.")]
-    public float ahead = 10f;
-    [Tooltip("Quanto a camera mira acima do CHAO. Maior = rua e calcada mais pra baixo na tela " +
-             "(menos calcada aparecendo). Da pra ajustar no Inspector durante o Play.")]
-    public float height = 3.5f;
+    [Tooltip("Onde o gato fica na largura da tela: 0 = borda esquerda, 0.5 = meio. " +
+             "0.15 = 15% da largura (vale pra qualquer formato de celular).")]
+    [Range(0.05f, 0.5f)] public float catScreenX = 0.15f; // 15% (antes 1/6, 0.2, 0.25 e ~30% da tela)
+    [Tooltip("Zoom no gato. 1 = tela de 22 de altura (como era). 1.3 = 30% mais perto. " +
+             "Da pra mexer durante o Play: a rua continua colada no pe da tela e as nuvens se ajustam.")]
+    [Range(1f, 2f)] public float zoom = 1.1f; // escolhido pelo Olavo no teste (1.3 sugerido, 2 revertido)
+    const float RefSize = 11f; // meia altura da tela com zoom 1
+    [Tooltip("Borda de baixo da rua em relacao ao chao do gato (definido pelo CatBootstrap). " +
+             "A camera deixa essa borda no pe da tela.")]
+    public float streetBottom = -1f;
+    [HideInInspector] public float height = 10f; // calculado a cada frame pelo zoom e streetBottom
+    [Tooltip("Quanto a frente do gato a camera olha o chao (em zoom 1; escala com o zoom). " +
+             "Maior = comeca a baixar mais cedo na descida (12 = mais ou menos o meio da tela).")]
+    public float descentLookAhead = 12f;
+    [Tooltip("O maximo que a camera baixa abaixo do chao do gato na descida (em zoom 1; escala com o zoom).")]
+    public float maxDescentDrop = 10f;
     [Tooltip("Rapidez com que a camera acompanha a descida do chao. Maior = mais grudada.")]
     public float followY = 5f;
 
@@ -406,8 +417,7 @@ public class CatCamera : MonoBehaviour
     public bool dynamicZoom = false; // desligado (Olavo: nao ajudou)
     [Tooltip("Camera sobe pra caber o gato (perde o chao). Desligado: quem segura o gato e o teto da tela no CatRunner.")]
     public bool keepCatInView = false;
-    [Tooltip("Tamanho normal da camera (metade da altura da tela, em unidades).")]
-    public float baseSize = 11f;
+    [HideInInspector] public float baseSize = 11f; // = 11 / zoom (calculado a cada frame)
     [Tooltip("Zoom maximo: 1.6 = no maximo 60% mais afastada que o normal.")]
     public float maxZoom = 1.6f;
     [Tooltip("Folga acima do gato quando a camera afasta pra caber ele.")]
@@ -431,12 +441,24 @@ public class CatCamera : MonoBehaviour
         if (cam == null) cam = GetComponent<Camera>();
         if (runner == null) runner = target.GetComponent<CatRunner>();
 
-        float tx = target.position.x + ahead;
-        float ground = CatTerrain.Height(target.position.x);
+        // zoom: tamanho da tela e mira (pe da tela = borda de baixo da rua) seguem o campo zoom
+        baseSize = RefSize / zoom;
+        height = baseSize + streetBottom;
+
+        // gato em catScreenX da largura: a camera fica (0.5 - catScreenX) da largura a frente dele
+        float halfWidth = cam.orthographicSize * cam.aspect;
+        float tx = target.position.x + (1f - 2f * catScreenX) * halfWidth;
+        // antecipa a descida: mira o chao um trecho A FRENTE do gato. Na reta da o mesmo que
+        // embaixo dele; chegando numa descida a camera ja comeca a baixar, e volta ao normal
+        // quando o trecho a frente vira reta de novo. Limitado a maxDescentDrop abaixo do chao
+        // do gato, pra ele nunca subir demais na tela.
+        float catGround = CatTerrain.Height(target.position.x);
+        float ground = Mathf.Max(CatTerrain.Height(target.position.x + descentLookAhead / zoom),
+                                 catGround - maxDescentDrop / zoom);
 
         // 1) zoom pela velocidade (um pouco): mais rapido = ve mais da ladeira chegando
         float speed01 = runner != null && runner.running
-            ? Mathf.InverseLerp(runner.baseSpeed, runner.maxSpeed, runner.Speed) : 0f;
+            ? Mathf.InverseLerp(runner.cruiseSpeed, runner.maxSpeed, runner.Speed) : 0f;
         float want = baseSize * (1f + speedZoom * speed01);
 
         // 2) zoom pra caber o gato: com a camera mirando height*k acima do chao, o topo da tela
