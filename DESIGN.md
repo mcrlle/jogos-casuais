@@ -1,6 +1,6 @@
-# CatRun — Design
+# Street Kitty: Roller Skating — Design
 
-(Nome antigo: Cat Runner.)
+(Nome definido pelo Olavo em 2026-12-04. Nomes antigos: CatRun, Cat Runner.)
 
 ## Pitch
 Um gato de patins atravessando um subúrbio. Você só pula, e no ar gira. Aterrissou
@@ -77,10 +77,23 @@ Inspector durante o Play, mas lá a mudança some quando o Play termina.
 - **Infinito**, gerado por sorteio com semente fixa (o mapa é igual em toda partida).
 - Só **reta** e **descida**, nunca subida.
 - **Chance de descida crescente (2026-12-04):** depois de cada reta sorteia descida; a chance
-  começa em **0%** e sobe **+15 pontos** a cada reta sem descida (0, 15, 30, 45… 100%). Veio
-  descida, volta a 0%. Continua loteria, mas sem descida colada nem buracos enormes.
-  Simulado: **~20 s** entre descidas (média e mediana iguais), 80% entre ~10 e ~32 s, maior
-  visto 44 s. Antes: chance fixa de 40% (testado 35%), média 12,7 s mas mediana 9 s e buracos
+  começa em **0%** e sobe um passo a cada reta sem descida. Veio descida, volta a 0%.
+  Continua loteria, mas sem descida colada nem buracos enormes.
+  - **Current best guess pro jogo final: ~20 s entre descidas** (passo +10 com a velocidade
+    atual: média 21 s, mediana 19 s, maior 61 s).
+  - **Dois builds pro grupo testar (2026-12-04)**, trocados no menu da Unity
+    **Street Kitty → v0.2 / v0.2-radical** (símbolo `BUILD_FUN`, `BuildProfile.cs`);
+    o nome aparece no canto do menu do jogo:
+    - **Principal** (antes "BuildFuture"; a versão principal do jogo): **~12 s** entre descidas
+      (início 0, passo +30: média 11,9 s, mediana 11,4 s, maior 26 s). Antes ~15 s (passo +18).
+    - **BuildNow** (antes chamado BuildFun) (protótipo louco e divertido, mais radical): **~5 s** (início **40%**, passo
+      **+60**: média 5 s, mediana 5,3 s, maior 11 s).
+  - **Largada (os dois builds):** 1,5 s sem obstáculo, depois um sorteio próprio curtinho pro
+    primeiro (exponencial, média 1 s, teto 2 s): chega no gato entre ~3 e ~5 s, diferente a
+    cada partida. O Olavo não quer número fixo pra nada: sempre tem sorteio.
+    - Antes testado ~10 s (início 0, passo +40).
+  - Primeira versão: passo +15 dava ~20 s com Slope Gain 36 / perda 20% (maior 44 s); com o
+    gato mais rápido (48 / 7%) o mesmo passo caiu pra ~17 s. Antes: chance fixa de 40% (testado 35%), média 12,7 s mas mediana 9 s e buracos
   de até ~95 s (o jogador ficava 40 s sem descida). Antes disso sempre vinha descida.
 - **Mundo mais reto (reformulação de 2026-12-03, discussão do grupo):** ruas retas longas,
   descidas mais curtas e raras.
@@ -160,6 +173,9 @@ Inspector durante o Play, mas lá a mudança some quando o Play termina.
 - **Rotação completa** (pelo menos 360° − tolerância da reta) com pouso bom = boost.
 - **Pouso ruim:** hoje está no modo `Restart` (game over). Continua TBD (ver abaixo); o
   modo `LoseExtra` (só perde a velocidade extra) existe e dá para trocar.
+- **Animação de queda (2026-12-04):** no pouso torto e na batida em obstáculo, o gato toca
+  4 quadros (bate, tomba, chão, deitado tonto), uma vez, e fica deitado na ladeira. Se bateu
+  no ar, cai até o chão antes. A tela de game over aparece 0,8 s depois. Arte: `gato queda.png`.
 - O pouso converte o centro do corpo de volta para a posição dos patins **sem o gato mudar
   de lugar** (antes dava um tranco na câmera).
 
@@ -230,6 +246,25 @@ Inspector durante o Play, mas lá a mudança some quando o Play termina.
 2. **Rever o boost** junto com o pulo.
 3. **Começar a idear a mecânica de manobra**, aproveitando a base do boost (manobra bem
    feita → boost).
+
+### Obstáculos — TESTE (2026-12-04, `CatObstacles.cs`)
+- **Hidrante** parado (em pé, vertical) e **carro** vindo na direção do gato (4 quadros,
+  inclina com a rua, velocidade 8). Liberados em qualquer lugar, reta ou descida; nada nos
+  primeiros 1,5 s (era 5, depois 3), e o primeiro vem num sorteio curtinho. Arte provisória (geradas pelo Olavo): `hidrante.png`, `carro.png`.
+- **Quando vem:** processo de Poisson com respiro garantido, `T = minGap − média · ln(1 − U)`,
+  em **segundos** (o obstáculo nasce fora da tela e chega ~T s depois do anterior, em qualquer
+  velocidade; ideia do Canabalt). Início: respiro **1,5 s**, média extra **2,5 s** (~4 s no total).
+  Carro chega mais rápido (velocidades somam): se ia chegar colado, espera.
+  **Teto (2026-12-04):** a espera extra nunca passa de 2× a média (5 s), então o intervalo
+  entre obstáculos fica sempre entre 1,5 e 6,5 s (média ~3,7 s).
+- **Ondas:** a média respira com ruído lento (Perlin), ±50% a cada ~30 s: trechos calmos e
+  apertados.
+- **Qual vem:** começa 50/50; a cada repetição do mesmo tipo, a chance do outro sobe +15
+  (50 → 65 → 80 → 95 → 100). Resultado: 1 só 50%, 2 seguidos 33%, 3 seguidos 14%, 4+ 3%.
+  Rejeitado: "saquinho" (shuffle bag), previsível com só 2 tipos.
+- **Batida (só pro teste, não fecha o TBD):** igual ao pouso ruim, fim da corrida. Pousar em
+  cima do carro também conta como batida.
+- Tudo ajustável no Inspector do objeto `Obstacles` no Play.
 
 ## Em aberto (TBD — não decidir ainda)
 - **TBD — Consequência da aterrissagem ruim:** o gato cai (fim da corrida ou queda

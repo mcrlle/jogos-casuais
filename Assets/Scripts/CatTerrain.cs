@@ -17,9 +17,17 @@ public static class CatTerrain
     // CHANCE CRESCENTE (2026-12-04): depois de cada reta sorteia descida. A chance comeca em
     // DownChanceStart e sobe DownChanceStep a cada reta sem descida (0, 15, 30, 45... 100%);
     // veio descida, volta pro comeco. Loteria, mas sem buracos enormes nem descida colada.
-    // Simulado (retas 100-200, Slope Gain 36): ~20 s entre descidas (media e mediana),
-    // 80% entre ~10 e ~32 s, maior visto 44 s. (Antes: chance fixa 40%, media 12.7 s, maior 94 s.)
-    const float DownChanceStart = 0f, DownChanceStep = 0.15f;
+    // Depende do BUILD (BuildProfile): Principal ~12 s entre descidas (antes ~15), BuildNow ~5 s.
+    // CURRENT BEST GUESS do jogo final: ~20 s (inicio 0, passo 0.10).
+    // Simulado (retas 100-200, Slope Gain 48, perda 7%):
+    //   inicio 0.40, passo 0.60 -> media 5.0 s, mediana 5.3, 80% entre ~2.5 e ~7 s, maior 11 s  (BuildNow)
+    //   passo 0.30 -> media 11.9 s, mediana 11.4, 80% entre ~7 e ~18 s, maior 26 s  (Principal)
+    //   passo 0.40 -> media 10.3 s, mediana 10.0, 80% entre ~6 e ~15 s, maior 21 s
+    //   passo 0.18 -> media 15.6 s, mediana 15.0, 80% entre ~8 e ~25 s, maior 33 s
+    //   passo 0.10 -> media 21.3 s, mediana 19.3, 80% entre ~10 e ~34 s, maior 61 s (best guess)
+    // (Com Slope Gain 36 / perda 20%, o passo 0.15 dava ~20 s; o gato mais rapido encurta o tempo.)
+    static readonly float DownChanceStart = BuildProfile.Now ? 0.40f : 0f;
+    static readonly float DownChanceStep  = BuildProfile.Now ? 0.60f : 0.30f; // principal: era 0.18 (~15 s)
     const float DownMin = 30f, DownMax = 70f;        // comprimento de cada descida (antes 40-100)
     const float FirstFlat = 60f;                     // reta do comeco: espaco pro gato patinar ate o cruzeiro
     const float SlopeMin = 0.1763f, SlopeMax = 0.4663f; // inclinacao da descida (10 a 25 graus; era ate 40, as ingremes viravam degrau)
@@ -28,7 +36,9 @@ public static class CatTerrain
     // ===== TESTE do Olavo (2026-12-04): desligar depois (TestMode = false) =====
     // So descidas de 10-25 graus, uma a cada ~5 s (reta calculada pra velocidade ~30),
     // e o grau de cada descida aparece escrito na tela (CatRunner.OnGUI).
-    public const bool TestMode = false;
+    public static readonly bool TestMode = false; // readonly (nao const): sem aviso de "codigo inalcancavel"
+    /// Mostra o grau de cada descida escrito em cima dela (independente do TestMode).
+    public static readonly bool ShowDescentAngles = true;
     const float TestSlopeMin = 0.1763f, TestSlopeMax = 0.4663f; // 10 a 25 graus (antes testados 20-25, 10-15 e 10-20)
     const float TestFlat = 125f;                                // ~5 s de ciclo a ~30 de velocidade
     /// Descidas geradas (TESTE): x do comeco, x do fim, grau.

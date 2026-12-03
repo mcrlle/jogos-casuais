@@ -1,0 +1,3081 @@
+fileFormatVersion: 2
+guid: 0f638079bf2b83c439d25e601bdc7cc6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2464306438850978715
+    second: carro_0
+  - first:
+      213: 5651765661988126395
+    second: carro_1
+  - first:
+      213: 4941509371002556254
+    second: carro_2
+  - first:
+      213: -7587868982557165520
+    second: carro_3
+  - first:
+      213: -2184922420116499599
+    second: carro_4
+  - first:
+      213: -8223706268584692000
+    second: carro_5
+  - first:
+      213: 3271296798002568069
+    second: carro_6
+  - first:
+      213: -407812939902122651
+    second: carro_7
+  - first:
+      213: 8018825542284832761
+    second: carro_8
+  - first:
+      213: -1465983710136939143
+    second: carro_9
+  - first:
+      213: 4976490386642174795
+    second: carro_10
+  - first:
+      213: -1642829272129638965
+    second: carro_11
+  - first:
+      213: 8110510796964505379
+    second: carro_12
+  - first:
+      213: -7734691733595961490
+    second: carro_13
+  - first:
+      213: 8062594189124199271
+    second: carro_14
+  - first:
+      213: 3517745456479430702
+    second: carro_15
+  - first:
+      213: -3855084726913936017
+    second: carro_16
+  - first:
+      213: -6415921261429375316
+    second: carro_17
+  - first:
+      213: -7842471329035821007
+    second: carro_18
+  - first:
+      213: -1112095721670585944
+    second: carro_19
+  - first:
+      213: 5567099668627233150
+    second: carro_20
+  - first:
+      213: 1384628573015738876
+    second: carro_21
+  - first:
+      213: 1216914185954013123
+    second: carro_22
+  - first:
+      213: -1311500114900227586
+    second: carro_23
+  - first:
+      213: 2238255792408960726
+    second: carro_24
+  - first:
+      213: -838146494856572474
+    second: carro_25
+  - first:
+      213: 5805760190035713042
+    second: carro_26
+  - first:
+      213: 5606043461982313289
+    second: carro_27
+  - first:
+      213: 3872029606858912451
+    second: carro_28
+  - first:
+      213: 7237341411803204477
+    second: carro_29
+  - first:
+      213: 4278328217894982756
+    second: carro_30
+  - first:
+      213: 4724980648803527192
+    second: carro_31
+  - first:
+      213: -8339862101599200043
+    second: carro_32
+  - first:
+      213: 1274737427507901914
+    second: carro_33
+  - first:
+      213: -4375399501003503158
+    second: carro_34
+  - first:
+      213: 3364553940171772213
+    second: carro_35
+  - first:
+      213: 6165056085801871211
+    second: carro_36
+  - first:
+      213: -7309905410947416543
+    second: carro_37
+  - first:
+      213: -6550609169162044348
+    second: carro_38
+  - first:
+      213: -5736511602865695346
+    second: carro_39
+  - first:
+      213: -7497187912387195125
+    second: carro_40
+  - first:
+      213: 1229214381751286871
+    second: carro_41
+  - first:
+      213: -6922222895211085458
+    second: carro_42
+  - first:
+      213: -8970276745399932014
+    second: carro_43
+  - first:
+      213: -4356981786836815056
+    second: carro_44
+  - first:
+      213: 1941498565077210562
+    second: carro_45
+  - first:
+      213: 6974129764960856980
+    second: carro_46
+  - first:
+      213: -2879192315641869350
+    second: carro_47
+  - first:
+      213: 4952272442104841781
+    second: carro_48
+  - first:
+      213: 5683143355143808872
+    second: carro_49
+  - first:
+      213: 8386327519457187285
+    second: carro_50
+  - first:
+      213: -5225000748721180691
+    second: carro_51
+  - first:
+      213: -8257943403343542704
+    second: carro_52
+  - first:
+      213: 4718298600303965080
+    second: carro_53
+  - first:
+      213: -6630090500336217128
+    second: carro_54
+  - first:
+      213: 6787650966370083272
+    second: carro_55
+  - first:
+      213: 4507073970734856137
+    second: carro_56
+  - first:
+      213: 2367659219832553924
+    second: carro_57
+  - first:
+      213: -6843473385561126069
+    second: carro_58
+  - first:
+      213: -2393870762392475254
+    second: carro_59
+  - first:
+      213: -357466408880610778
+    second: carro_60
+  - first:
+      213: 775888537690863127
+    second: carro_61
+  - first:
+      213: -8886855609330681958
+    second: carro_62
+  - first:
+      213: -463324375019894304
+    second: carro_63
+  - first:
+      213: 1018135647980748703
+    second: carro_64
+  - first:
+      213: 8504117387149039585
+    second: carro_65
+  - first:
+      213: 7303231463808789313
+    second: carro_66
+  - first:
+      213: 8266056486901533945
+    second: carro_67
+  - first:
+      213: -3058421622148069764
+    second: carro_68
+  - first:
+      213: -8631488757152349407
+    second: carro_69
+  - first:
+      213: -4613434668866863406
+    second: carro_70
+  - first:
+      213: 8854835492895902645
+    second: carro_71
+  - first:
+      213: 4440251825453089741
+    second: carro_72
+  - first:
+      213: -4152766927878947416
+    second: carro_73
+  - first:
+      213: -8711060569378926035
+    second: carro_74
+  - first:
+      213: -1531664164877014417
+    second: carro_75
+  - first:
+      213: -3657124337875825224
+    second: carro_76
+  - first:
+      213: -7496791923550086653
+    second: carro_77
+  - first:
+      213: 8857007770200592428
+    second: carro_78
+  - first:
+      213: 8663934959056904317
+    second: carro_79
+  - first:
+      213: 8841192325134863887
+    second: carro_80
+  - first:
+      213: 8830656345782075617
+    second: carro_81
+  - first:
+      213: -4043400400863392261
+    second: carro_82
+  - first:
+      213: -1579953194083475155
+    second: carro_83
+  - first:
+      213: 1101226472442328213
+    second: carro_84
+  - first:
+      213: -4090544669777551842
+    second: carro_85
+  - first:
+      213: 5834070061249561591
+    second: carro_86
+  - first:
+      213: 4998762876374509636
+    second: carro_87
+  - first:
+      213: 2120819179773471959
+    second: carro_88
+  - first:
+      213: 2722185758863044023
+    second: carro_89
+  - first:
+      213: -1035793389660265266
+    second: carro_90
+  - first:
+      213: -3168234515617404901
+    second: carro_91
+  - first:
+      213: -2940781988842431230
+    second: carro_92
+  - first:
+      213: -3334953635626841281
+    second: carro_93
+  - first:
+      213: 8987440952525525804
+    second: carro_94
+  - first:
+      213: -7127995921360049364
+    second: carro_95
+  - first:
+      213: 444130815834567497
+    second: carro_96
+  - first:
+      213: -680446978846494317
+    second: carro_97
+  - first:
+      213: 6493155133099243892
+    second: carro_98
+  - first:
+      213: -6671288425971029598
+    second: carro_99
+  - first:
+      213: -4714369995806790745
+    second: carro_100
+  - first:
+      213: -4077463179636728846
+    second: carro_101
+  - first:
+      213: 4832390431937785887
+    second: carro_102
+  - first:
+      213: 9182627901235260341
+    second: carro_103
+  - first:
+      213: -6174345343079099112
+    second: carro_104
+  - first:
+      213: 4535780827136333201
+    second: carro_105
+  - first:
+      213: 596622314014932753
+    second: carro_106
+  - first:
+      213: -1571284565981404355
+    second: carro_107
+  - first:
+      213: 4956221298122149929
+    second: carro_108
+  - first:
+      213: -1838089230749374464
+    second: carro_109
+  - first:
+      213: 373501121358856859
+    second: carro_110
+  - first:
+      213: -6686094624680539944
+    second: carro_111
+  - first:
+      213: -7025769432529222593
+    second: carro_112
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: carro_0
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 667
+        width: 27
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b93ab6156a9f23220800000000000000
+      internalID: 2464306438850978715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_1
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 644
+        width: 27
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbe7d8cdcea1f6e40800000000000000
+      internalID: 5651765661988126395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_2
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 675
+        width: 36
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5f0fd87794c39440800000000000000
+      internalID: 4941509371002556254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_3
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 644
+        width: 39
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 038b974dc5972b690800000000000000
+      internalID: -7587868982557165520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_4
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 594
+        width: 76
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1735b2792a89da1e0800000000000000
+      internalID: -2184922420116499599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_5
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 580
+        width: 174
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e63bd348b68fdd80800000000000000
+      internalID: -8223706268584692000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_6
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 614
+        width: 47
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58bd0df0b1bf56d20800000000000000
+      internalID: 3271296798002568069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_7
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 580
+        width: 42
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5658356ba48275af0800000000000000
+      internalID: -407812939902122651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_8
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 618
+        width: 70
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ff67bb5857984f60800000000000000
+      internalID: 8018825542284832761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_9
+      rect:
+        serializedVersion: 2
+        x: 1299
+        y: 640
+        width: 66
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97d47ce2597c7abe0800000000000000
+      internalID: -1465983710136939143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_10
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 606
+        width: 144
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4304fbd3ab001540800000000000000
+      internalID: 4976490386642174795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_11
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 642
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcd69182b7f7339e0800000000000000
+      internalID: -1642829272129638965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_12
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 602
+        width: 29
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3272a0839925e8070800000000000000
+      internalID: 8110510796964505379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_13
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 635
+        width: 15
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e67ccd339dad8a490800000000000000
+      internalID: -7734691733595961490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_14
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 642
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76360e292b614ef60800000000000000
+      internalID: 8062594189124199271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_15
+      rect:
+        serializedVersion: 2
+        x: 891
+        y: 657
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2863b7dada81d030800000000000000
+      internalID: 3517745456479430702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_16
+      rect:
+        serializedVersion: 2
+        x: 1197
+        y: 610
+        width: 103
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f65d241bddcff7ac0800000000000000
+      internalID: -3855084726913936017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_17
+      rect:
+        serializedVersion: 2
+        x: 1729
+        y: 538
+        width: 193
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cae30a11b9116f6a0800000000000000
+      internalID: -6415921261429375316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_18
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 646
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13062af90e1f92390800000000000000
+      internalID: -7842471329035821007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_19
+      rect:
+        serializedVersion: 2
+        x: 1921
+        y: 608
+        width: 85
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a1d79155da0190f0800000000000000
+      internalID: -1112095721670585944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_20
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 552
+        width: 55
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7998b127af424d40800000000000000
+      internalID: 5567099668627233150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_21
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 625
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf98570e950373310800000000000000
+      internalID: 1384628573015738876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_22
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 560
+        width: 27
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cf2cef210953e010800000000000000
+      internalID: 1216914185954013123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_23
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 626
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef9ec78189d9ccde0800000000000000
+      internalID: -1311500114900227586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_24
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 602
+        width: 76
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6de1ffec8c1ef0f10800000000000000
+      internalID: 2238255792408960726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_25
+      rect:
+        serializedVersion: 2
+        x: 2003
+        y: 530
+        width: 118
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c1d550243e4e54f0800000000000000
+      internalID: -838146494856572474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_26
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 616
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21cde22f124329050800000000000000
+      internalID: 5805760190035713042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_27
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 568
+        width: 78
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94b5bda93daaccd40800000000000000
+      internalID: 5606043461982313289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_28
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 548
+        width: 37
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c2fe9c99663cb530800000000000000
+      internalID: 3872029606858912451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_29
+      rect:
+        serializedVersion: 2
+        x: 1094
+        y: 31
+        width: 580
+        height: 578
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7b01c04ba3307460800000000000000
+      internalID: 7237341411803204477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_30
+      rect:
+        serializedVersion: 2
+        x: 1967
+        y: 594
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 464192cb8dcaf5b30800000000000000
+      internalID: 4278328217894982756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_31
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 554
+        width: 32
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81a6786bdd0829140800000000000000
+      internalID: 4724980648803527192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_32
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 568
+        width: 34
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dcdf66ea9bd24c80800000000000000
+      internalID: -8339862101599200043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_33
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 562
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad5f08cbfe6c0b110800000000000000
+      internalID: 1274737427507901914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_34
+      rect:
+        serializedVersion: 2
+        x: 541
+        y: 0
+        width: 554
+        height: 557
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac9c340f5557743c0800000000000000
+      internalID: -4375399501003503158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_35
+      rect:
+        serializedVersion: 2
+        x: 1495
+        y: 549
+        width: 27
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 531549f7bfb41be20800000000000000
+      internalID: 3364553940171772213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_36
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 546
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b67a49e98ddae8550800000000000000
+      internalID: 6165056085801871211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_37
+      rect:
+        serializedVersion: 2
+        x: 1528
+        y: 548
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12ef5ce12cffd8a90800000000000000
+      internalID: -7309905410947416543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_38
+      rect:
+        serializedVersion: 2
+        x: 2067
+        y: 554
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44cfda1daaf8715a0800000000000000
+      internalID: -6550609169162044348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_39
+      rect:
+        serializedVersion: 2
+        x: 2069
+        y: 550
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e85984d2711d360b0800000000000000
+      internalID: -5736511602865695346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_40
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 532
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0f0fc3c053a4f790800000000000000
+      internalID: -7497187912387195125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_41
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 37
+        width: 523
+        height: 476
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75c3611b7fb0f0110800000000000000
+      internalID: 1229214381751286871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_42
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 100
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e610edac3f25fef90800000000000000
+      internalID: -6922222895211085458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_43
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 96
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29b6d7d93dc238380800000000000000
+      internalID: -8970276745399932014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_44
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 49
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 033bebe2624e883c0800000000000000
+      internalID: -4356981786836815056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_45
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 77
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c59b5f88a691fa10800000000000000
+      internalID: 1941498565077210562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_46
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 101
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49b68f9121619c060800000000000000
+      internalID: 6974129764960856980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_47
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 63
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adbc122f7dd0b08d0800000000000000
+      internalID: -2879192315641869350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_48
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 55
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5368d9e3c810ab440800000000000000
+      internalID: 4952272442104841781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_49
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 79
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 867e7fa55c49ede40800000000000000
+      internalID: 5683143355143808872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_50
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 79
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d5145f3278326470800000000000000
+      internalID: 8386327519457187285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_51
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 81
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: defe25590811d77b0800000000000000
+      internalID: -5225000748721180691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_52
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 81
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0568d642a34e56d80800000000000000
+      internalID: -8257943403343542704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_53
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 112
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 893375f0493ca7140800000000000000
+      internalID: 4718298600303965080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_54
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 75
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d394c251df2df3a0800000000000000
+      internalID: -6630090500336217128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_55
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 83
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c163d56794923e50800000000000000
+      internalID: 6787650966370083272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_56
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 65
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c77f0a95e75c8e30800000000000000
+      internalID: 4507073970734856137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_57
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 65
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c14c4b148d9bd020800000000000000
+      internalID: 2367659219832553924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_58
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 77
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4b0acfc6391701a0800000000000000
+      internalID: -6843473385561126069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_59
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 81
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a892761993347ced0800000000000000
+      internalID: -2393870762392475254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_60
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 76
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 622698fe1360a0bf0800000000000000
+      internalID: -357466408880610778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_61
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 47
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7167c52a38284ca00800000000000000
+      internalID: 775888537690863127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_62
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 77
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9738ab68eb8ba480800000000000000
+      internalID: -8886855609330681958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_63
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 65
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e9c82b8fe0f199f0800000000000000
+      internalID: -463324375019894304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_64
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 118
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9ffd0f3af4212e00800000000000000
+      internalID: 1018135647980748703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_65
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 114
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e7dd35f4b1b40670800000000000000
+      internalID: 8504117387149039585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_66
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 120
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14b67c8725a4a5560800000000000000
+      internalID: 7303231463808789313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_67
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 103
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fc4413549ee6b270800000000000000
+      internalID: 8266056486901533945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_68
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 77
+        width: 27
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c768d762dbd4e85d0800000000000000
+      internalID: -3058421622148069764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_69
+      rect:
+        serializedVersion: 2
+        x: 897
+        y: 63
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 123082bf4bac63880800000000000000
+      internalID: -8631488757152349407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_70
+      rect:
+        serializedVersion: 2
+        x: 905
+        y: 95
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2def7b79c99c9ffb0800000000000000
+      internalID: -4613434668866863406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_71
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 81
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bbc49247f1b2ea70800000000000000
+      internalID: 8854835492895902645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_72
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 81
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc349618281fe9d30800000000000000
+      internalID: 4440251825453089741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_73
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 91
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8adf8cc3b786e56c0800000000000000
+      internalID: -4152766927878947416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_74
+      rect:
+        serializedVersion: 2
+        x: 1207
+        y: 53
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d22d149b0981c1780800000000000000
+      internalID: -8711060569378926035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_75
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 53
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6a6f41ae8f6ebae0800000000000000
+      internalID: -1531664164877014417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_76
+      rect:
+        serializedVersion: 2
+        x: 1279
+        y: 79
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bdc97d7ac84f3dc0800000000000000
+      internalID: -3657124337875825224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_77
+      rect:
+        serializedVersion: 2
+        x: 1285
+        y: 79
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30a97c9177b06f790800000000000000
+      internalID: -7496791923550086653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_78
+      rect:
+        serializedVersion: 2
+        x: 1325
+        y: 61
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c205eabf3a96aea70800000000000000
+      internalID: 8857007770200592428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_79
+      rect:
+        serializedVersion: 2
+        x: 1333
+        y: 49
+        width: 24
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d70eca711fa7c3870800000000000000
+      internalID: 8663934959056904317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_80
+      rect:
+        serializedVersion: 2
+        x: 1339
+        y: 116
+        width: 30
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0ec29ab39932ba70800000000000000
+      internalID: 8841192325134863887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_81
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 87
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e0c3efd82bcc8a70800000000000000
+      internalID: 8830656345782075617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_82
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 81
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfd8ddd12c4f2e7c0800000000000000
+      internalID: -4043400400863392261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_83
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 64
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2129e0e0f0e21ae0800000000000000
+      internalID: -1579953194083475155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_84
+      rect:
+        serializedVersion: 2
+        x: 1432
+        y: 65
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5947e2364a7584f00800000000000000
+      internalID: 1101226472442328213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_85
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 45
+        width: 35
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1e9a04ab477b37c0800000000000000
+      internalID: -4090544669777551842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_86
+      rect:
+        serializedVersion: 2
+        x: 1492
+        y: 47
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f3858b7fc7c6f050800000000000000
+      internalID: 5834070061249561591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_87
+      rect:
+        serializedVersion: 2
+        x: 1542
+        y: 65
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44866baf95c2f5540800000000000000
+      internalID: 4998762876374509636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_88
+      rect:
+        serializedVersion: 2
+        x: 1559
+        y: 63
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dcab33bec9ae6d10800000000000000
+      internalID: 2120819179773471959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_89
+      rect:
+        serializedVersion: 2
+        x: 1569
+        y: 81
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bda8a1668527c520800000000000000
+      internalID: 2722185758863044023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_90
+      rect:
+        serializedVersion: 2
+        x: 1571
+        y: 71
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec42a94666f10a1f0800000000000000
+      internalID: -1035793389660265266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_91
+      rect:
+        serializedVersion: 2
+        x: 1575
+        y: 73
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b182e7b7e7b2804d0800000000000000
+      internalID: -3168234515617404901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_92
+      rect:
+        serializedVersion: 2
+        x: 1583
+        y: 63
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20d1e21bc5e3037d0800000000000000
+      internalID: -2940781988842431230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_93
+      rect:
+        serializedVersion: 2
+        x: 1591
+        y: 62
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3b8016765dd7b1d0800000000000000
+      internalID: -3334953635626841281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_94
+      rect:
+        serializedVersion: 2
+        x: 1599
+        y: 53
+        width: 7
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c231517cdedc9bc70800000000000000
+      internalID: 8987440952525525804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_95
+      rect:
+        serializedVersion: 2
+        x: 1633
+        y: 25
+        width: 529
+        height: 476
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2ba6eaa975441d90800000000000000
+      internalID: -7127995921360049364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_96
+      rect:
+        serializedVersion: 2
+        x: 1703
+        y: 113
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 943bf97bf9ed92600800000000000000
+      internalID: 444130815834567497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_97
+      rect:
+        serializedVersion: 2
+        x: 1727
+        y: 62
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 391fd51f3119e86f0800000000000000
+      internalID: -680446978846494317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_98
+      rect:
+        serializedVersion: 2
+        x: 1729
+        y: 97
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47972ebf0325c1a50800000000000000
+      internalID: 6493155133099243892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_99
+      rect:
+        serializedVersion: 2
+        x: 1738
+        y: 55
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a962d7c582da63a0800000000000000
+      internalID: -6671288425971029598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_100
+      rect:
+        serializedVersion: 2
+        x: 1762
+        y: 61
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ab2d247771339eb0800000000000000
+      internalID: -4714369995806790745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_101
+      rect:
+        serializedVersion: 2
+        x: 1838
+        y: 73
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fb940967d0f967c0800000000000000
+      internalID: -4077463179636728846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_102
+      rect:
+        serializedVersion: 2
+        x: 1852
+        y: 47
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f10f5a7ae79101340800000000000000
+      internalID: 4832390431937785887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_103
+      rect:
+        serializedVersion: 2
+        x: 1894
+        y: 114
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bbe7bdac6f3f6f70800000000000000
+      internalID: 9182627901235260341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_104
+      rect:
+        serializedVersion: 2
+        x: 1903
+        y: 128
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 815de21af91505aa0800000000000000
+      internalID: -6174345343079099112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_105
+      rect:
+        serializedVersion: 2
+        x: 1933
+        y: 64
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1951d7471a452fe30800000000000000
+      internalID: 4535780827136333201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_106
+      rect:
+        serializedVersion: 2
+        x: 1971
+        y: 65
+        width: 7
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11f7ee365d0a74800800000000000000
+      internalID: 596622314014932753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_107
+      rect:
+        serializedVersion: 2
+        x: 1977
+        y: 65
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d33ef93230da13ae0800000000000000
+      internalID: -1571284565981404355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_108
+      rect:
+        serializedVersion: 2
+        x: 1985
+        y: 63
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 920dbcee20908c440800000000000000
+      internalID: 4956221298122149929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_109
+      rect:
+        serializedVersion: 2
+        x: 1995
+        y: 88
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00866bf459bcd76e0800000000000000
+      internalID: -1838089230749374464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_110
+      rect:
+        serializedVersion: 2
+        x: 1997
+        y: 81
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b920ecd7a41fe2500800000000000000
+      internalID: 373501121358856859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_111
+      rect:
+        serializedVersion: 2
+        x: 1999
+        y: 47
+        width: 27
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d884410d583633a0800000000000000
+      internalID: -6686094624680539944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carro_112
+      rect:
+        serializedVersion: 2
+        x: 2003
+        y: 81
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f344c4cdce37f7e90800000000000000
+      internalID: -7025769432529222593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      carro_0: 2464306438850978715
+      carro_1: 5651765661988126395
+      carro_10: 4976490386642174795
+      carro_100: -4714369995806790745
+      carro_101: -4077463179636728846
+      carro_102: 4832390431937785887
+      carro_103: 9182627901235260341
+      carro_104: -6174345343079099112
+      carro_105: 4535780827136333201
+      carro_106: 596622314014932753
+      carro_107: -1571284565981404355
+      carro_108: 4956221298122149929
+      carro_109: -1838089230749374464
+      carro_11: -1642829272129638965
+      carro_110: 373501121358856859
+      carro_111: -6686094624680539944
+      carro_112: -7025769432529222593
+      carro_12: 8110510796964505379
+      carro_13: -7734691733595961490
+      carro_14: 8062594189124199271
+      carro_15: 3517745456479430702
+      carro_16: -3855084726913936017
+      carro_17: -6415921261429375316
+      carro_18: -7842471329035821007
+      carro_19: -1112095721670585944
+      carro_2: 4941509371002556254
+      carro_20: 5567099668627233150
+      carro_21: 1384628573015738876
+      carro_22: 1216914185954013123
+      carro_23: -1311500114900227586
+      carro_24: 2238255792408960726
+      carro_25: -838146494856572474
+      carro_26: 5805760190035713042
+      carro_27: 5606043461982313289
+      carro_28: 3872029606858912451
+      carro_29: 7237341411803204477
+      carro_3: -7587868982557165520
+      carro_30: 4278328217894982756
+      carro_31: 4724980648803527192
+      carro_32: -8339862101599200043
+      carro_33: 1274737427507901914
+      carro_34: -4375399501003503158
+      carro_35: 3364553940171772213
+      carro_36: 6165056085801871211
+      carro_37: -7309905410947416543
+      carro_38: -6550609169162044348
+      carro_39: -5736511602865695346
+      carro_4: -2184922420116499599
+      carro_40: -7497187912387195125
+      carro_41: 1229214381751286871
+      carro_42: -6922222895211085458
+      carro_43: -8970276745399932014
+      carro_44: -4356981786836815056
+      carro_45: 1941498565077210562
+      carro_46: 6974129764960856980
+      carro_47: -2879192315641869350
+      carro_48: 4952272442104841781
+      carro_49: 5683143355143808872
+      carro_5: -8223706268584692000
+      carro_50: 8386327519457187285
+      carro_51: -5225000748721180691
+      carro_52: -8257943403343542704
+      carro_53: 4718298600303965080
+      carro_54: -6630090500336217128
+      carro_55: 6787650966370083272
+      carro_56: 4507073970734856137
+      carro_57: 2367659219832553924
+      carro_58: -6843473385561126069
+      carro_59: -2393870762392475254
+      carro_6: 3271296798002568069
+      carro_60: -357466408880610778
+      carro_61: 775888537690863127
+      carro_62: -8886855609330681958
+      carro_63: -463324375019894304
+      carro_64: 1018135647980748703
+      carro_65: 8504117387149039585
+      carro_66: 7303231463808789313
+      carro_67: 8266056486901533945
+      carro_68: -3058421622148069764
+      carro_69: -8631488757152349407
+      carro_7: -407812939902122651
+      carro_70: -4613434668866863406
+      carro_71: 8854835492895902645
+      carro_72: 4440251825453089741
+      carro_73: -4152766927878947416
+      carro_74: -8711060569378926035
+      carro_75: -1531664164877014417
+      carro_76: -3657124337875825224
+      carro_77: -7496791923550086653
+      carro_78: 8857007770200592428
+      carro_79: 8663934959056904317
+      carro_8: 8018825542284832761
+      carro_80: 8841192325134863887
+      carro_81: 8830656345782075617
+      carro_82: -4043400400863392261
+      carro_83: -1579953194083475155
+      carro_84: 1101226472442328213
+      carro_85: -4090544669777551842
+      carro_86: 5834070061249561591
+      carro_87: 4998762876374509636
+      carro_88: 2120819179773471959
+      carro_89: 2722185758863044023
+      carro_9: -1465983710136939143
+      carro_90: -1035793389660265266
+      carro_91: -3168234515617404901
+      carro_92: -2940781988842431230
+      carro_93: -3334953635626841281
+      carro_94: 8987440952525525804
+      carro_95: -7127995921360049364
+      carro_96: 444130815834567497
+      carro_97: -680446978846494317
+      carro_98: 6493155133099243892
+      carro_99: -6671288425971029598
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

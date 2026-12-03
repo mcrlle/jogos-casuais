@@ -1,0 +1,1 @@
+C:\Users\olavo_9bp7hdh\Documents\GitHub\Jogos-Casuais\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\build\intermediates\cxx\RelWithDebInfo\v114t63g\obj\arm64-v8a

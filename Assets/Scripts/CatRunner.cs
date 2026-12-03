@@ -30,7 +30,7 @@ public class CatRunner : MonoBehaviour
     public float boostFall = 3.0f;   // segundos pra cair de cheio ate zero: 6 em 3 s = 2/s (era 1.0 = 6/s)
 
     [Header("Pulo (DESIGN: tocou, pulou; altura sempre a mesma, nao carrega)")]
-    public float jumpForce = 13.2f;  // era 12; +10% (pulo na reta mais vistoso)    // velocidade vertical do pulo (sempre igual)
+    public float jumpForce = 14.52f; // era 12, depois 13.2; +10% de novo (2026-12-04, obstaculos)    // velocidade vertical do pulo (sempre igual)
     public float gravity = 24f;      // menor = mais tempo no ar
     [Range(0f, 1f)]
     public float jumpSlopeCarry = 0.25f; // ja testados: 0.85, 0.6, 0.5, 0.2
@@ -43,7 +43,7 @@ public class CatRunner : MonoBehaviour
 
     [Header("Manobra e aterrissagem")]
     public bool enableFlip = true;      // segurar no ar = backflip (liberado de novo pelo Olavo)
-    public float flipSpeed = 311f;      // era 450 -> 405 -> 385 -> 346 -> 311 (dificultando o mortal na reta)      // graus/s do backflip (era 200: nao dava volta completa numa reta) (positivo = anti-horario = backflip indo pra direita)
+    public float flipSpeed = 251f;      // era 450 -> 405 -> 385 -> 346 -> 311 (dificultando o mortal na reta) -> 279 (2026-12-04: compensa o pulo +10%) -> 251 (-10%, giro maximo na reta ~266 graus)      // graus/s do backflip (era 200: nao dava volta completa numa reta) (positivo = anti-horario = backflip indo pra direita)
     public float flipHoldDelay = 0.15f; // segundos segurando antes do flip comecar: toque rapido = so pula
     public float landTolerance = 45f;   // leniency: erro de angulo perdoado na aterrissagem, em graus (na reta)
     public float slopeToleranceBonus = 15f; // graus a mais de perdao numa descida de 40 (proporcional a ladeira)
@@ -103,7 +103,19 @@ public class CatRunner : MonoBehaviour
         bool held = Pressed();
 
         // parado (menu / game over): so acompanha o toque, pra o clique do botao nao virar pulo
-        if (!running) { wasHeld = held; heldTime = 0f; Place(); return; }
+        if (!running)
+        {
+            wasHeld = held; heldTime = 0f;
+            // caiu (animacao de queda): se bateu no ar, termina de cair ate o chao, deitado na ladeira
+            if (crashed)
+            {
+                float g = CatTerrain.Height(x);
+                if (y > g) { vy -= gravity * dt; y = Mathf.Max(g, y + vy * dt); }
+                else { y = g; vy = 0f; }
+                angle = CatTerrain.AngleDeg(x);
+            }
+            Place(); return;
+        }
 
         heldTime = held ? heldTime + dt : 0f;
 
@@ -286,22 +298,39 @@ public class CatRunner : MonoBehaviour
     {
         falls++;
         running = false; angVel = 0f; vy = 0f;
+        // animacao de queda (CatSkin): passa pro ponto dos patins e cai ate o chao se estava no ar
+        crashed = true;
+        if (!grounded) { y -= pivotHeight; grounded = true; }
+        angle = CatTerrain.AngleDeg(x);
         onCrash?.Invoke();
     }
 
+    bool crashed;
+    /// Caiu (pouso torto ou obstaculo) e ainda nao recomecou: o CatSkin toca a animacao de queda.
+    public bool Crashed => crashed;
+
+    /// Bateu num obstaculo (CatObstacles). TESTE: igual ao pouso ruim, fim da corrida.
+    public void HitObstacle() { if (running) { HitByObstacle = true; Crash(); } }
+    /// A ultima queda foi batida em obstaculo (true) ou pouso torto (false). O GameMenu muda a frase.
+    public bool HitByObstacle { get; private set; }
+
+    /// Chamado quando o gato volta pro comeco (os obstaculos se limpam).
+    public System.Action onReset;
+
     /// Comeca a correr (botao Play / Play Again).
-    public void StartRun() { running = true; }
+    public void StartRun() { running = true; HitByObstacle = false; crashed = false; }
 
     /// Volta pro comeco da rua, parado.
     public void ResetToStart()
     {
         running = false;
         x = 0f; y = CatTerrain.Height(x); vy = 0f;
-        skate = 0f; slopeExtra = 0f; boostExtra = 0f; grounded = true; Score = 0;
+        skate = 0f; slopeExtra = 0f; boostExtra = 0f; grounded = true; Score = 0; crashed = false;
         flatTimer = 0f; flatSum = 0f; flatCount = 0; inDescent = false;
         angle = CatTerrain.AngleDeg(x); angVel = 0f;
         var cam = Camera.main != null ? Camera.main.GetComponent<CatCamera>() : null;
         if (cam != null) cam.Snap();
+        onReset?.Invoke();
     }
 
     [Tooltip("Mostra os textos de debug no canto da tela (velocidade, angulo, quedas...).")]
@@ -327,8 +356,8 @@ public class CatRunner : MonoBehaviour
             sp.normal.textColor = Color.black; GUI.Label(new Rect(rs.x + 2, rs.y + 2, rs.width, rs.height), $"score {Score}", sp);
             sp.normal.textColor = Color.white; GUI.Label(rs, $"score {Score}", sp);
         }
-        // TESTE do Olavo (CatTerrain.TestMode): grau de cada descida escrito em cima dela
-        if (CatTerrain.TestMode && Camera.main != null)
+        // TESTE do Olavo (CatTerrain.ShowDescentAngles): grau de cada descida escrito em cima dela
+        if (CatTerrain.ShowDescentAngles && Camera.main != null)
         {
             var cam = Camera.main;
             var tst = new GUIStyle(GUI.skin.label) { fontSize = 28, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter };

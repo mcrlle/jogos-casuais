@@ -1,0 +1,1287 @@
+fileFormatVersion: 2
+guid: 3a26b760443b3d4438189a9faff083b4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2999542910538947965
+    second: gato queda_0
+  - first:
+      213: 2092319586701627422
+    second: gato queda_1
+  - first:
+      213: 7026658576106138803
+    second: gato queda_2
+  - first:
+      213: -4135172511265821428
+    second: gato queda_3
+  - first:
+      213: 2258794976703644668
+    second: gato queda_4
+  - first:
+      213: -1570579407902095806
+    second: gato queda_5
+  - first:
+      213: -4073905319120421760
+    second: gato queda_6
+  - first:
+      213: -2710278070417489746
+    second: gato queda_7
+  - first:
+      213: 6585768604407755457
+    second: gato queda_8
+  - first:
+      213: -8745652661682090532
+    second: gato queda_9
+  - first:
+      213: 8268516132012979963
+    second: gato queda_10
+  - first:
+      213: 3382094190671911225
+    second: gato queda_11
+  - first:
+      213: -7457142455758373368
+    second: gato queda_12
+  - first:
+      213: -8199264168390638022
+    second: gato queda_13
+  - first:
+      213: 5233901520221483726
+    second: gato queda_14
+  - first:
+      213: -2032355115325176293
+    second: gato queda_15
+  - first:
+      213: 4268789138190046011
+    second: gato queda_16
+  - first:
+      213: 3927972458255048121
+    second: gato queda_17
+  - first:
+      213: 1511656543897561998
+    second: gato queda_18
+  - first:
+      213: 1936872706813884860
+    second: gato queda_19
+  - first:
+      213: 1982888217686413741
+    second: gato queda_20
+  - first:
+      213: -3781627401777418685
+    second: gato queda_21
+  - first:
+      213: 2800322685321996382
+    second: gato queda_22
+  - first:
+      213: -8960372065971899513
+    second: gato queda_23
+  - first:
+      213: -2643920839445548074
+    second: gato queda_24
+  - first:
+      213: 3355239356330985617
+    second: gato queda_25
+  - first:
+      213: 966474032096709888
+    second: gato queda_26
+  - first:
+      213: -1016523490153731489
+    second: gato queda_27
+  - first:
+      213: 8567724485186742998
+    second: gato queda_28
+  - first:
+      213: -236273933793380650
+    second: gato queda_29
+  - first:
+      213: 3338455869126203913
+    second: gato queda_30
+  - first:
+      213: -4944791844550197276
+    second: gato queda_31
+  - first:
+      213: 8846948219191516356
+    second: gato queda_32
+  - first:
+      213: -6031298316883100447
+    second: gato queda_33
+  - first:
+      213: -3332024663670594172
+    second: gato queda_34
+  - first:
+      213: -1178163457349837681
+    second: gato queda_35
+  - first:
+      213: 6954881898739255834
+    second: gato queda_36
+  - first:
+      213: 8140330356421600749
+    second: gato queda_37
+  - first:
+      213: -286621977562948074
+    second: gato queda_38
+  - first:
+      213: 6468435277571157295
+    second: gato queda_39
+  - first:
+      213: 7421731932080541242
+    second: gato queda_40
+  - first:
+      213: -8997509995790964254
+    second: gato queda_41
+  - first:
+      213: 2167715416431691840
+    second: gato queda_42
+  - first:
+      213: -5368012767364625107
+    second: gato queda_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: gato queda_0
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 59
+        width: 405
+        height: 595
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 382e8c87d9b7f56d0800000000000000
+      internalID: -2999542910538947965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_1
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 504
+        width: 72
+        height: 198
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1051f91499690d10800000000000000
+      internalID: 2092319586701627422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_2
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 17
+        width: 528
+        height: 671
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bc22c20fb4b38160800000000000000
+      internalID: 7026658576106138803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_3
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 645
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0d6a05928aec96c0800000000000000
+      internalID: -4135172511265821428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_4
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 641
+        width: 24
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf38bde401ad85f10800000000000000
+      internalID: 2258794976703644668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_5
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 642
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 246c37c895e243ae0800000000000000
+      internalID: -1570579407902095806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_6
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 498
+        width: 214
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08cb04d52b49677c0800000000000000
+      internalID: -4073905319120421760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_7
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 616
+        width: 32
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea00c326478236ad0800000000000000
+      internalID: -2710278070417489746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_8
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 598
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c2f4ae17a9556b50800000000000000
+      internalID: 6585768604407755457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_9
+      rect:
+        serializedVersion: 2
+        x: 986
+        y: 514
+        width: 77
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdd4d7b9d3331a680800000000000000
+      internalID: -8745652661682090532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_10
+      rect:
+        serializedVersion: 2
+        x: 1297
+        y: 490
+        width: 94
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf678341d9bafb270800000000000000
+      internalID: 8268516132012979963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_11
+      rect:
+        serializedVersion: 2
+        x: 1183
+        y: 568
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93959ef4fbc9fee20800000000000000
+      internalID: 3382094190671911225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_12
+      rect:
+        serializedVersion: 2
+        x: 1277
+        y: 574
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80eb9053278e28890800000000000000
+      internalID: -7457142455758373368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_13
+      rect:
+        serializedVersion: 2
+        x: 1561
+        y: 409
+        width: 278
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a36cc7f2eac563e80800000000000000
+      internalID: -8199264168390638022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_14
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 562
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec2bd26c3bd82a840800000000000000
+      internalID: 5233901520221483726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_15
+      rect:
+        serializedVersion: 2
+        x: 1215
+        y: 512
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b16489d5acf9bc3e0800000000000000
+      internalID: -2032355115325176293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_16
+      rect:
+        serializedVersion: 2
+        x: 1329
+        y: 522
+        width: 20
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b331ddaaa19cd3b30800000000000000
+      internalID: 4268789138190046011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_17
+      rect:
+        serializedVersion: 2
+        x: 1341
+        y: 522
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bd5fc5b326f28630800000000000000
+      internalID: 3927972458255048121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_18
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 482
+        width: 61
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8ba8691e9b7af410800000000000000
+      internalID: 1511656543897561998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_19
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 498
+        width: 27
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb97ac0077721ea10800000000000000
+      internalID: 1936872706813884860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_20
+      rect:
+        serializedVersion: 2
+        x: 1528
+        y: 506
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da191840452a48b10800000000000000
+      internalID: 1982888217686413741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_21
+      rect:
+        serializedVersion: 2
+        x: 1548
+        y: 514
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34e6c2cf9e5f48bc0800000000000000
+      internalID: -3781627401777418685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_22
+      rect:
+        serializedVersion: 2
+        x: 1341
+        y: 486
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e58e51345aebcd620800000000000000
+      internalID: 2800322685321996382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_23
+      rect:
+        serializedVersion: 2
+        x: 1504
+        y: 483
+        width: 28
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7837960841d56a380800000000000000
+      internalID: -8960372065971899513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_24
+      rect:
+        serializedVersion: 2
+        x: 1814
+        y: 419
+        width: 55
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d3789e2108ee4bd0800000000000000
+      internalID: -2643920839445548074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_25
+      rect:
+        serializedVersion: 2
+        x: 1823
+        y: 478
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 198c482fa64309e20800000000000000
+      internalID: 3355239356330985617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_26
+      rect:
+        serializedVersion: 2
+        x: 1898
+        y: 409
+        width: 62
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00d83c7f20b996d00800000000000000
+      internalID: 966474032096709888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_27
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 437
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5aeb8f754594e1f0800000000000000
+      internalID: -1016523490153731489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_28
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 33
+        width: 486
+        height: 444
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dae8f8860ca6e670800000000000000
+      internalID: 8567724485186742998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_29
+      rect:
+        serializedVersion: 2
+        x: 1901
+        y: 423
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d6bf8aeb1698bcf0800000000000000
+      internalID: -236273933793380650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_30
+      rect:
+        serializedVersion: 2
+        x: 1979
+        y: 402
+        width: 79
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90ad591dce3945e20800000000000000
+      internalID: 3338455869126203913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_31
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 136
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ef36591402906bb0800000000000000
+      internalID: -4944791844550197276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_32
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 128
+        width: 26
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cc5f2f388ca6ca70800000000000000
+      internalID: 8846948219191516356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_33
+      rect:
+        serializedVersion: 2
+        x: 1571
+        y: 17
+        width: 582
+        height: 397
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ec75cfc2268c4ca0800000000000000
+      internalID: -6031298316883100447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_34
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 112
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 485e213e83542c1d0800000000000000
+      internalID: -3332024663670594172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_35
+      rect:
+        serializedVersion: 2
+        x: 993
+        y: 85
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8c1155e39256afe0800000000000000
+      internalID: -1178163457349837681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_36
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 85
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1ac5250d34b48060800000000000000
+      internalID: 6954881898739255834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_37
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 41
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de5a6d0745348f070800000000000000
+      internalID: 8140330356421600749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_38
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 62
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61e5a8a74d6b50cf0800000000000000
+      internalID: -286621977562948074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_39
+      rect:
+        serializedVersion: 2
+        x: 1510
+        y: 39
+        width: 20
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2deb3c1d9f74c950800000000000000
+      internalID: 6468435277571157295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_40
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 47
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3e85d5ced94ff660800000000000000
+      internalID: 7421731932080541242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_41
+      rect:
+        serializedVersion: 2
+        x: 893
+        y: 49
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e96ad5645c622380800000000000000
+      internalID: -8997509995790964254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_42
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 37
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0488c8aafa5451e10800000000000000
+      internalID: 2167715416431691840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gato queda_43
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 17
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2d487b34dcf085b0800000000000000
+      internalID: -5368012767364625107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      gato queda_0: -2999542910538947965
+      gato queda_1: 2092319586701627422
+      gato queda_10: 8268516132012979963
+      gato queda_11: 3382094190671911225
+      gato queda_12: -7457142455758373368
+      gato queda_13: -8199264168390638022
+      gato queda_14: 5233901520221483726
+      gato queda_15: -2032355115325176293
+      gato queda_16: 4268789138190046011
+      gato queda_17: 3927972458255048121
+      gato queda_18: 1511656543897561998
+      gato queda_19: 1936872706813884860
+      gato queda_2: 7026658576106138803
+      gato queda_20: 1982888217686413741
+      gato queda_21: -3781627401777418685
+      gato queda_22: 2800322685321996382
+      gato queda_23: -8960372065971899513
+      gato queda_24: -2643920839445548074
+      gato queda_25: 3355239356330985617
+      gato queda_26: 966474032096709888
+      gato queda_27: -1016523490153731489
+      gato queda_28: 8567724485186742998
+      gato queda_29: -236273933793380650
+      gato queda_3: -4135172511265821428
+      gato queda_30: 3338455869126203913
+      gato queda_31: -4944791844550197276
+      gato queda_32: 8846948219191516356
+      gato queda_33: -6031298316883100447
+      gato queda_34: -3332024663670594172
+      gato queda_35: -1178163457349837681
+      gato queda_36: 6954881898739255834
+      gato queda_37: 8140330356421600749
+      gato queda_38: -286621977562948074
+      gato queda_39: 6468435277571157295
+      gato queda_4: 2258794976703644668
+      gato queda_40: 7421731932080541242
+      gato queda_41: -8997509995790964254
+      gato queda_42: 2167715416431691840
+      gato queda_43: -5368012767364625107
+      gato queda_5: -1570579407902095806
+      gato queda_6: -4073905319120421760
+      gato queda_7: -2710278070417489746
+      gato queda_8: 6585768604407755457
+      gato queda_9: -8745652661682090532
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 
 /// Menu de TESTE (pedido do Olavo, "so pra ver como fica"): fica por cima do proprio jogo.
@@ -13,7 +14,9 @@ public class GameMenu : MonoBehaviour
 {
     CatRunner runner;
     GameObject mainPanel, soonPanel, overPanel;
-    Text soonTitle, overScore, overFlat;
+    Text soonTitle, overTitle, overScore, overBest;
+    const string BestKey = "CatRun.BestScore";
+    const float GameOverDelay = 0.8f; // segundos de animacao de queda antes da tela
     Font font;
     Sprite rounded;
 
@@ -31,7 +34,9 @@ public class GameMenu : MonoBehaviour
     public void Init(CatRunner r)
     {
         runner = r;
-        runner.onCrash += ShowGameOver;
+        // espera a animacao de queda do gato (4 quadros a 8 fps) antes de mostrar o game over
+        // (timer proprio no Update em vez de Invoke: mais facil de cancelar e de garantir)
+        runner.onCrash += () => gameOverAt = Time.unscaledTime + GameOverDelay;
         Build();
         ShowMain();
     }
@@ -42,17 +47,59 @@ public class GameMenu : MonoBehaviour
     void ShowSoon(string title) { soonTitle.text = title; mainPanel.SetActive(false); soonPanel.SetActive(true); }
     void ShowGameOver()
     {
-        overScore.text = $"SCORE {runner.Score}";
-        // TESTE do Olavo: media de tempo de reta antes de cada descida
-        overFlat.text = runner.FlatCount > 0
-            ? $"reta media {runner.AvgFlatTime:0.0}s  ({runner.FlatCount} descidas)"
-            : "reta media -  (nenhuma descida)";
+        // abre a tela PRIMEIRO: se algo abaixo der erro, os botoes aparecem mesmo assim
         overPanel.SetActive(true);
+        mainPanel.SetActive(false); soonPanel.SetActive(false);
+        // bateu em hidrante/carro: frase em destaque no lugar do "YOU FELL!"
+        if (runner.HitByObstacle)
+        {
+            overTitle.text = "That's why you shouldn't\nroller-skate in the street...";
+            overTitle.fontSize = 84;
+            overTitle.rectTransform.anchoredPosition = new Vector2(0f, 300f);
+        }
+        else
+        {
+            overTitle.text = "YOU FELL!";
+            overTitle.fontSize = 120;
+            overTitle.rectTransform.anchoredPosition = new Vector2(0f, 280f);
+        }
+        overScore.text = $"SCORE {runner.Score}";
+        // recorde pessoal: fica salvo no aparelho (PlayerPrefs), sobrevive a fechar o jogo
+        int best = PlayerPrefs.GetInt(BestKey, 0);
+        bool newBest = runner.Score > best;
+        if (newBest) { best = runner.Score; PlayerPrefs.SetInt(BestKey, best); PlayerPrefs.Save(); }
+        overBest.text = newBest && best > 0 ? $"NEW BEST!  {best}" : $"BEST {best}";
+        // nenhum botao selecionado: senao o espaco "aperta" o botao E reinicia pelo Update (2x)
+        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
     }
 
-    void OnPlay()      { HideAll(); runner.StartRun(); }
-    void OnPlayAgain() { HideAll(); runner.ResetToStart(); runner.StartRun(); }
-    void OnMenu()      { runner.ResetToStart(); ShowMain(); }
+    // ESPACO tambem comeca (menu) e reinicia (game over). Vale ao SOLTAR a tecla: apertando,
+    // o gato ja leria o espaco como pulo no primeiro frame da corrida.
+    // So conta se a tecla foi APERTADA com a tela ja aberta: quem morre segurando o espaco
+    // (no meio do mortal) e solta depois nao pula a tela de game over sem querer.
+    bool spaceArmed;
+    float gameOverAt = -1f; // hora de abrir o game over (depois da animacao de queda); -1 = nada agendado
+    void Update()
+    {
+        if (gameOverAt >= 0f && Time.unscaledTime >= gameOverAt)
+        {
+            gameOverAt = -1f;
+            if (runner.Crashed) ShowGameOver(); // so se ainda estiver caido (nao reiniciou nesse meio tempo)
+        }
+
+        var kb = Keyboard.current;
+        bool menuOpen = mainPanel.activeSelf || overPanel.activeSelf;
+        if (kb == null || !menuOpen) { spaceArmed = false; return; }
+        if (kb.spaceKey.wasPressedThisFrame) spaceArmed = true;
+        if (!spaceArmed || !kb.spaceKey.wasReleasedThisFrame) return;
+        spaceArmed = false;
+        if (mainPanel.activeSelf) OnPlay();
+        else OnPlayAgain();
+    }
+
+    void OnPlay()      { gameOverAt = -1f; spaceArmed = false; HideAll(); runner.StartRun(); }
+    void OnPlayAgain() { gameOverAt = -1f; spaceArmed = false; HideAll(); runner.ResetToStart(); runner.StartRun(); }
+    void OnMenu()      { gameOverAt = -1f; spaceArmed = false; runner.ResetToStart(); ShowMain(); }
 
     // ---------- montagem ----------
     void Build()
@@ -80,7 +127,9 @@ public class GameMenu : MonoBehaviour
 
         // menu principal: sem fundo escuro, pra ver o ceu, a rua e o gato
         mainPanel = Panel(root, "Main", false);
-        Label(mainPanel.transform, "CatRun", 110, new Vector2(0f, -120f), new Vector2(1400f, 140f), Top);
+        Label(mainPanel.transform, "Street Kitty: Roller Skating", 96, new Vector2(0f, -120f), new Vector2(1800f, 140f), Top);
+        // versao no canto de baixo a esquerda (v0.2 / v0.2-radical), pro grupo saber o que ta testando
+        Label(mainPanel.transform, BuildProfile.Name, 40, new Vector2(170f, 50f), new Vector2(400f, 60f), new Vector2(0f, 0f));
         Button(mainPanel.transform, "PLAY", new Vector2(0f, 110f), OnPlay, RightThird);
         Button(mainPanel.transform, "SHOP", new Vector2(0f, 0f), () => ShowSoon("SHOP"), RightThird);
         Button(mainPanel.transform, "OPTIONS", new Vector2(0f, -110f), () => ShowSoon("OPTIONS"), RightThird);
@@ -93,9 +142,10 @@ public class GameMenu : MonoBehaviour
 
         // game over
         overPanel = Panel(root, "GameOver", true);
-        Label(overPanel.transform, "YOU FELL!", 120, new Vector2(0f, 280f), new Vector2(1400f, 160f));
+        overTitle = Label(overPanel.transform, "YOU FELL!", 120, new Vector2(0f, 280f), new Vector2(1800f, 160f));
+        overTitle.verticalOverflow = VerticalWrapMode.Overflow; // a frase do obstaculo tem 2 linhas
         overScore = Label(overPanel.transform, "SCORE 0", 64, new Vector2(0f, 160f), new Vector2(1000f, 90f));
-        overFlat = Label(overPanel.transform, "", 36, new Vector2(0f, -200f), new Vector2(1200f, 60f)); // TESTE
+        overBest = Label(overPanel.transform, "BEST 0", 44, new Vector2(0f, -200f), new Vector2(1200f, 70f));
         Button(overPanel.transform, "PLAY AGAIN", new Vector2(0f, 40f), OnPlayAgain);
         Button(overPanel.transform, "MENU", new Vector2(0f, -90f), OnMenu);
     }

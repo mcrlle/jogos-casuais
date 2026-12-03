@@ -136,6 +136,67 @@ public static class CatBootstrap
         return Sprite.Create(tex, rect, GlideFeet, GlidePixelsPerUnit * k);
     }
 
+    // queda: mesmo formato do glide (2172 x 724, 4 quadros de 543). Pivo no chao de cada quadro:
+    // em pe nas rodinhas (~84 px de baixo, igual ao glide); deitado, na barriga/costas (~110).
+    const string CrashSheetName = "gato queda";
+    static readonly float[] CrashFeetPx = { 84f, 84f, 112f, 110f };
+    // O GPT nao respeitou as divisoes: o quadro 3 comeca antes da linha dele e a fatia pegava a
+    // ponta do quadro 4 (mancha laranja na direita). Recorte pelo DESENHO de cada quadro
+    // (colunas medidas no PNG, com folga), mantendo o pivo no centro da celula original.
+    static readonly Vector2Int[] CrashCols = { new Vector2Int(64, 398), new Vector2Int(553, 981),
+                                               new Vector2Int(1055, 1523), new Vector2Int(1603, 2116) };
+
+    static Sprite[] LoadCrashFrames()
+    {
+        var tex = Resources.Load<Texture2D>(CrashSheetName);
+        if (tex == null) { Debug.LogError($"[Cat] Nao achei '{CrashSheetName}.png' numa pasta Resources."); return null; }
+        float k = tex.width / (4f * GlideCellW);
+        float h = tex.height;
+        var frames = new Sprite[4];
+        for (int i = 0; i < 4; i++)
+        {
+            float x0 = Mathf.Floor(CrashCols[i].x * k), x1 = Mathf.Ceil(CrashCols[i].y * k);
+            var rect = new Rect(x0, 0, x1 - x0, h);
+            float cellCenter = (i + 0.5f) * GlideCellW * k;
+            var pivot = new Vector2((cellCenter - x0) / rect.width, CrashFeetPx[i] / GlideCellH);
+            frames[i] = Sprite.Create(tex, rect, pivot, GlidePixelsPerUnit * k);
+        }
+        return frames;
+    }
+
+    // ---------- OBSTACULOS (arte em Assets/Sprites/Resources/) ----------
+    // Recortes medidos no PNG original; se o Unity encolher no import, escala proporcional (k).
+    // Pivo no PE (base do hidrante / rodas do carro), pra apoiar no chao.
+    const string HydrantName = "hidrante";               // 1086 x 1448
+    const int HydrantW = 1086;
+    static readonly RectInt HydrantRect = new RectInt(324, 214, 436, 490); // y a partir de baixo (hidrante chibi, 2026-12-04)
+    const string CarName = "carro";                       // 2172 x 724, 4 quadros de 543
+    const int CarW = 2172, CarCellW = 543;
+    const int CarBottom = 165, CarTop = 530;              // rodas ~ y 166, teto ~ y 527 (a partir de baixo; carro novo 2026-12-04)
+
+    static Sprite LoadHydrant()
+    {
+        var tex = Resources.Load<Texture2D>(HydrantName);
+        if (tex == null) { Debug.LogError($"[Obst] Nao achei '{HydrantName}.png' numa pasta Resources."); return null; }
+        float k = tex.width / (float)HydrantW;
+        var r = new Rect(HydrantRect.x * k, HydrantRect.y * k, HydrantRect.width * k, HydrantRect.height * k);
+        return Sprite.Create(tex, r, new Vector2(0.5f, 0f), 100f);
+    }
+
+    static Sprite[] LoadCarFrames()
+    {
+        var tex = Resources.Load<Texture2D>(CarName);
+        if (tex == null) { Debug.LogError($"[Obst] Nao achei '{CarName}.png' numa pasta Resources."); return null; }
+        float k = tex.width / (float)CarW;
+        var frames = new Sprite[4];
+        for (int i = 0; i < 4; i++)
+        {
+            var r = new Rect(Mathf.Floor(i * CarCellW * k), CarBottom * k, Mathf.Floor(CarCellW * k), (CarTop - CarBottom) * k);
+            frames[i] = Sprite.Create(tex, r, new Vector2(0.5f, 0f), 100f);
+        }
+        return frames;
+    }
+
     // ---------- CEU (arte em Assets/Parallax/Resources/) ----------
     static readonly Color SkyBlue = new Color(0.55f, 0.80f, 0.95f); // so aparece se faltar a imagem do ceu
     const string SkyName = "ceu";          // gradiente de fundo, cobre a tela toda
@@ -184,7 +245,11 @@ public static class CatBootstrap
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Boot()
     {
-        var sh = Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Sprites/Default");
+        // celular: a Unity roda a 30 fps por padrao (o VSync das Quality Settings e ignorado no
+        // Android/iOS). 60 deixa o toque e o movimento bem mais responsivos. No PC o VSync manda.
+        Application.targetFrameRate = 60;
+
+        var sh =Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Sprites/Default");
 
         Material Mat(Color c, Texture2D tex = null)
         {
@@ -233,6 +298,7 @@ public static class CatBootstrap
         var jump = LoadJumpFrames();
         if (jump != null) { skin.crouch = jump[0]; skin.stretch = jump[1]; skin.tuck = jump[2]; skin.land = jump[3]; }
         skin.glide = LoadGlideFrame();
+        skin.crash = LoadCrashFrames();
 
         // camera
         var cam = Camera.main;
@@ -253,6 +319,12 @@ public static class CatBootstrap
         streamer.Refresh(); // ja nasce com a rua pronta no primeiro frame
 
         BuildSky(cam);
+
+        // obstaculos (TESTE): hidrante e carro, sorteados (ver CatObstacles)
+        var obst = new GameObject("Obstacles").AddComponent<CatObstacles>();
+        obst.runner = runner;
+        obst.hydrant = LoadHydrant();
+        obst.carFrames = LoadCarFrames();
 
         // menu de teste por cima do jogo (o gato so anda depois do PLAY)
         new GameObject("GameMenu").AddComponent<GameMenu>().Init(runner);

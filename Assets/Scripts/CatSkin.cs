@@ -28,14 +28,26 @@ public class CatSkin : MonoBehaviour
     [Tooltip("Segundos no aterrissando antes de voltar pra passada.")]
     public float landTime = 0f;     // TESTE do Olavo: desligado (antes 0.12)
 
+    [Header("Queda (pouso torto ou obstaculo)")]
+    public Sprite[] crash;          // 4 quadros: bate, tomba, chao, deitado tonto
+    public float crashFps = 8f;     // toca uma vez e fica no ultimo quadro
+
     SpriteRenderer sr;
-    float t, airT, groundT;
+    float t, airT, groundT, crashT;
     bool wasGrounded = true, releasedSinceJump;
 
     void Awake() { sr = GetComponent<SpriteRenderer>(); }
 
     void LateUpdate()
     {
+        if (runner != null && runner.Crashed && crash != null && crash.Length > 0)
+        {
+            crashT += Time.deltaTime;
+            sr.sprite = crash[Mathf.Min(crash.Length - 1, (int)(crashT * crashFps))];
+            return;
+        }
+        crashT = 0f;
+
         if (runner == null || !runner.running)
         {
             t = 0f; wasGrounded = true; groundT = 99f;
